@@ -217,4 +217,24 @@ app.post("/api/download", async (req, res) => {
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`CIS STUDIO 서버가 ${PORT}번 포트에서 실행 중입니다.`);
+  startKeepAlive();
 });
+
+// Render 무료 플랜은 15분 동안 접속이 없으면 서버를 재우고,
+// 다음 방문자에게 "깨어나는 중" 대기 화면을 보여 줍니다.
+// 서버가 켜져 있는 동안 10분마다 자기 공개 주소로 접속해 잠들지 않게 합니다.
+// RENDER_EXTERNAL_URL은 Render가 자동으로 넣어 주는 값이라 로컬·사내 서버에서는 동작하지 않습니다.
+// 끄려면 Render 환경변수에 KEEP_ALIVE=off 를 추가하세요.
+function startKeepAlive() {
+  const baseUrl = process.env.RENDER_EXTERNAL_URL;
+  if (!baseUrl || process.env.KEEP_ALIVE === "off" || typeof fetch !== "function") return;
+
+  const healthUrl = `${baseUrl.replace(/\/$/, "")}/api/health`;
+  const TEN_MINUTES = 10 * 60 * 1000;
+  setInterval(() => {
+    fetch(healthUrl, { cache: "no-store" }).catch(error => {
+      console.warn("keep-alive 요청 실패:", error.message);
+    });
+  }, TEN_MINUTES);
+  console.log(`keep-alive 사용: 10분마다 ${healthUrl} 호출`);
+}
