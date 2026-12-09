@@ -1,54 +1,66 @@
-/**
- * 파일명: public/categories.js
- * 목적: 화면에 표시할 대주제와 소주제 관리
+/*
+ * CIS STUDIO topic catalog.
+ *
+ * To rename or reorder a topic, edit this file. Keep each id unchanged when
+ * only changing its display name. A topic's PPTX and thumbnail folder use
+ * the same id, so the connection survives a label change.
  */
-
-window.CIS_CATEGORIES = [
+const CIS_CATEGORIES = [
   {
-    id: "intro",
-    name: "누구에게 전달하시나요?",
+    id: "opening-stories",
+    name: "어떤 이야기로 시작할까요?",
     children: [
-      { id: "intro-new", name: "순수신인" },
-      { id: "intro-career", name: "경력" },
-      { id: "intro-sidejob", name: "N잡러" },
+      { id: "insurance-value", name: "보험의 가치" },
+      { id: "financial-career", name: "토탈금융" },
+      { id: "income-potential", name: "소득의 한계를 넘어" },
+      { id: "can-i-do-it", name: "내가 할수 있을까?" },
+      { id: "career-restart", name: "경력단절 이후 커리어" },
+      { id: "captive-to-ga", name: "전속에서 GA로" },
+      { id: "ga-choice", name: "새로운 GA 선택" },
     ],
   },
   {
-    id: "understand",
+    id: "insurance-and-fa",
     name: "인카를 어떻게 소개할까요?",
     children: [
-      { id: "understand-fa-ga", name: "FA 및 GA 이해" },
-      { id: "understand-history", name: "연혁" },
-      { id: "understand-company", name: "회사 소개" },
+      { id: "what-is-insurance", name: "보험업이란" },
+      { id: "what-is-fa", name: "FA란" },
+      { id: "what-is-ga", name: "GA란" },
     ],
   },
   {
-    id: "strength",
+    id: "in-car-advantages",
     name: "어떤 경쟁력을 강조할까요?",
     children: [
-      { id: "strength-scale", name: "규모" },
-      { id: "strength-trust", name: "대외 신뢰" },
-      { id: "strength-services", name: "자회사 서비스" },
+      { id: "company-scale", name: "규모" },
+      { id: "external-trust", name: "대외 신뢰" },
+      { id: "total-financial-services", name: "토탈 금융 서비스" },
+      { id: "caring", name: "카링" },
+      { id: "wm-center", name: "WM센터" },
+      { id: "ai-sales-tools", name: "AI 영업지원툴" },
+      { id: "mdrt", name: "MDRT" },
     ],
   },
   {
-    id: "support",
+    id: "sales-support",
     name: "어떤 지원을 소개할까요?",
     children: [
-      { id: "support-training", name: "교육·정착" },
-      { id: "support-db", name: "DB 지원" },
-      { id: "support-system", name: "영업관리 시스템" },
-      { id: "support-digital", name: "디지털 지원" },
-      { id: "support-promotion", name: "프로모션" },
+      { id: "education", name: "교육" },
+      { id: "product-strategy", name: "상품 전략" },
+      { id: "db-support", name: "DB 지원" },
+      { id: "promotions", name: "프로모션" },
     ],
   },
   {
-    id: "outro",
+    id: "closing-content",
     name: "어떤 내용을 더할까요?",
     children: [
-      { id: "outro-message", name: "핵심 메시지" },
-      { id: "outro-manager", name: "사업부장 소개" },
-      { id: "outro-fa", name: "우수 FA 사례" },
+      { id: "key-message", name: "핵심 메시지" },
+      { id: "business-unit-leader", name: "사업부장 소개" },
+      { id: "fa-stories", name: "우수FA사례" },
     ],
   },
 ];
+
+if (typeof window !== "undefined") window.CIS_CATEGORIES = CIS_CATEGORIES;
+if (typeof module !== "undefined" && module.exports) module.exports = CIS_CATEGORIES;

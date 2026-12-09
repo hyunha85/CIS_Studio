@@ -1,5 +1,5 @@
 {
-  "name": "my-cis-maker",
+  "name": "cis-studio",
   "version": "1.0.0",
   "description": "선택한 슬라이드를 병합하여 PPT로 제공하는 CIS 웹페이지",
   "main": "server.js",
@@ -12,6 +12,7 @@
   "type": "commonjs",
   "dependencies": {
     "express": "^5.2.1",
+    "jszip": "^3.10.2",
     "pptx-automizer": "^0.9.3"
   }
 }

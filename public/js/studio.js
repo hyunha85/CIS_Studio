@@ -1,21 +1,19 @@
-function startApp() {
+async function startApp() {
     const sourceCategories = window.CIS_CATEGORIES;
-    const slides = window.CIS_SLIDES;
-    // 원본 자료가 바뀌면 검색 본문도 갱신하세요. slides.js의 searchText/ocrText/text/keywords 필드를 우선 사용합니다.
-    const embeddedSearchText = {"company-01": "회사소개 1", "company-02": "회사소개 2", "company-03": "회사소개 3", "education-01": "교육 1", "education-02": "교육 2", "education-03": "교육 3", "intro-career-01": "INCAR INTRO · 경력 FA 쌓아온 커리어, 더 크게 완성하다 경력 설계자를 위한 인카금융서비스", "intro-career-02": "WHY NOW 지금, 다시 인생을 설계해야 할 때 1 커리어의 정점에서 던지는 질문 지금의 조직에서 10년 후 내 모습이 선명하게 그려지시나요? 2 소득의 한계, 성장의 한계 정해진 틀 안에서는 노력한 만큼의 보상을 받기 어렵습니다. 3 전문성을 온전히 인정받는 무대 쌓아온 경험과 네트워크가 그대로 자산이 되는 곳이 필요합니다.", "intro-career-03": "REAL CONCERNS 이미 GA에 계신 분들의 솔직한 고민 기존의 고민 1,200 Rule의 압박 정착지원금 규제로 이직 시점마다 반복되는 조건 비교와 불확실성 인카의 접근 장기적 관점의 정착 지원 규정 안에서도 합리적이고 안정적인 정착 지원 체계를 설계합니다 기존의 고민 분급제로 인한 수수료 불안 분급 구조 때문에 수수료 지급 시점과 규모를 예측하기 어렵다는 목소리 인카의 접근 투명하고 예측 가능한 수수료 체계 실시간 조회·예측이 가능한 영업관리 시스템으로 흐름을 투명하게 확인", "intro-career-04": "WHY INCAR 경력 FA에게 인카가 다른 이유 1 안정성 코스닥 상장사로서의 재무 안정성과 투명한 지배구조를 바탕으로 합니다. 2 성장 인프라 체계적인 교육과 디지털 영업지원 시스템으로 전문성을 확장합니다. 3 네트워크 다양한 산업 출신 경력 FA들과 함께 시너지를 만들어갑니다.", "intro-career-05": "경력은 멈추지 않습니다, 무대만 바뀔 뿐입니다 인카금융서비스에서 새로운 항해를 시작하세요 담당자 상담 신청하기  →", "intro-new-01": "INCAR INTRO · 순수 신인 처음이지만, 제대로 시작하다 신입 FA를 위한 커리어 가이드", "intro-new-02": "WHY FA 사회초년생, 왜 FA를 선택해야 할까요? 1 노력이 그대로 보상이 되는 구조 정해진 연봉이 아닌, 내가 만든 성과가 곧 내 소득이 됩니다. 2 가장 빠르게 배우는 전문성 금융·보험 지식을 실전에서 가장 빠르게 익힐 수 있는 현장입니다. 3 나이와 상관없는 성장 속도 경력이 없어도 실력과 태도로 빠르게 인정받을 수 있습니다.", "intro-new-03": "CAREER PATH 보험을 넘어, Total 금융 전문가로 1 보험 전문가 생명·손해보험 전반의 기본기를 탄탄히 다지는 단계입니다. 2 자산관리 전문가 은퇴·상속증여 등 자산관리 영역으로 전문성을 확장합니다. 3 Total 금융 전문가 금융·세무·법률을 아우르며 고객의 전 생애를 함께합니다.", "intro-new-04": "GROWTH SYSTEM 인카의 체계적인 육성 시스템 1 단계별 교육과정 세일즈캠퍼스 등 성장 단계에 맞춘 체계적인 커리큘럼을 제공합니다. 2 1:1 멘토링 선배 FA와 함께하는 실전 코칭으로 시행착오를 줄입니다. 3 디지털 영업지원 데이터 기반의 스마트한 영업 도구로 성장 속도를 높입니다.", "intro-new-05": "당신의 첫 커리어, 인카에서 완성하세요 지금 바로 상담을 신청해보세요 신입 FA 상담 신청하기  →", "intro-sidejob-01": "INCAR INTRO · N잡러 본업은 지키고, 가능성은 더하다 투잡·N잡러를 위한 유연한 커리어", "intro-sidejob-02": "WHY N-JOB 왜 지금, N잡으로 FA일까요? 1 시간은 내가 정합니다 정해진 출퇴근 없이 본업 이후의 시간을 온전히 활용할 수 있습니다. 2 낮은 진입장벽, 높은 확장성 특별한 자격 없이 시작해 나만의 전문성을 쌓아갈 수 있는 구조입니다. 3 일한 만큼 쌓이는 두 번째 소득 고정비 부담 없이 순수하게 성과에 비례하는 추가 수입을 만듭니다.", "intro-sidejob-03": "REAL CONCERNS 본업과 병행, 정말 가능할까요? 기존의 걱정 출근해야만 일할 수 있지 않을까? 본업과 시간이 겹치면 활동이 어려울 것 같다는 걱정 인카의 답 언제 어디서든 가능한 디지털 영업 비대면 상담과 디지털 영업지원 시스템으로 시간과 장소의 제약을 줄입니다 기존의 걱정 혼자서는 막막하지 않을까? 체계 없이 혼자 시작하는 것에 대한 부담 인카의 답 실시간으로 확인하는 관리 시스템 계약·실적을 언제든 조회할 수 있는 영업관리 시스템과 지원 조직이 함께합니다", "intro-sidejob-04": "NEXT STEP 가볍게 시작해, 단계적으로 성장하다 1 가볍게 시작 부담 없이, 지금 가능한 만큼의 활동으로 시작합니다. 2 단계적으로 확장 성과에 따라 활동 범위와 소득이 자연스럽게 넓어집니다. 3 전업으로의 전환 준비가 되었을 때, 완전한 전문 FA로 전환할 수 있습니다.", "intro-sidejob-05": "지금의 삶은 그대로, 가능성만 더하세요 N잡러를 위한 인카금융서비스 상담 신청 N잡 시작 상담 신청하기  →", "intro-customer-01": "INCAR INTRO · 고객 나에게 꼭 맞는 보장을 찾다 고객을 위한 비교·상담 가이드", "intro-customer-02": "WHY COMPARE 보험, 왜 비교가 필요할까요? 1 수많은 상품, 하나의 정답은 없다 보험사마다, 상품마다 보장 범위와 조건이 모두 다릅니다. 2 정보의 비대칭 혼자 힘으로 모든 상품을 비교·분석하기엔 한계가 있습니다. 3 한 번의 선택이 오래 가는 결정 제대로 비교하지 않으면 후회는 훨씬 나중에 찾아옵니다.", "intro-customer-03": "OUR APPROACH 고객 중심의 상품 선택이란 일반적인 설계 한 회사의 상품 안에서만 고민 선택지가 제한적이라 최선의 조건인지 확인하기 어렵습니다 고객 중심 설계 다수 보험사 상품을 폭넓게 비교 여러 보험사의 상품을 한 자리에서 객관적으로 비교합니다 일반적인 설계 판매자 관점의 추천 특정 상품 판매를 전제로 한 상담이 될 수 있습니다 고객 중심 설계 고객 상황에 맞춘 객관적 제안 고객의 상황과 필요에 맞춘 맞춤형 제안을 제공합니다", "intro-customer-04": "OUR VALUE 인카의 비교·상담 가치 1 객관적인 비교 다양한 보험사의 상품을 한 자리에서 투명하게 비교합니다. 2 전문 FA의 상담 전문성을 갖춘 FA와의 1:1 맞춤 상담을 제공합니다. 3 가입 이후의 관리 계약 이후에도 이어지는 세심한 사후관리를 약속합니다.", "intro-customer-05": "나에게 맞는 보장, 지금 확인해보세요 인카금융서비스와 함께하는 보험 상담 보험 비교 상담 신청하기  →"};
-    const extraSlideIds = [];
-    let searchQuery = "";
-    let searchMatches = [];
-
-
+    let catalog;
+    try {
+      const response = await fetch("/api/catalog", { cache: "no-store" });
+      if (!response.ok) throw new Error("주제 자료를 불러오지 못했습니다.");
+      catalog = await response.json();
+    } catch (error) {
+      const status = document.querySelector("#status");
+      if (status) status.textContent = error.message || "서버에 연결하지 못했습니다.";
+      return;
+    }
+    const slides = Array.isArray(catalog.slides) ? catalog.slides : [];
+    const availableTopicIds = new Set(catalog.availableTopicIds || []);
     const menu =
       document.querySelector("#topic-menu");
-
-    const grid =
-      document.querySelector("#slide-grid");
-
-    const slideBrowser =
-      document.querySelector("#slide-browser");
 
     const status =
       document.querySelector("#status");
@@ -69,73 +67,16 @@ function startApp() {
       !Array.isArray(slides)
     ) {
       status.textContent =
-        "categories.js 또는 slides.js를 읽지 못했습니다.";
+        "주제 설정이나 서버 자료 목록을 불러오지 못했습니다.";
 
       return;
     }
 
-    /*
-     * 화면의 대주제와 소주제 이름·순서를 관리한다.
-     * 첫 대주제는 categories.js의 기존 구성을 그대로 사용한다.
-     * 기존 항목의 ID는 유지하고, 새 항목은 slides.js의 topicIds로 연결한다.
-     * FA·GA 통합 자료는 개별 항목에 임의로 중복 연결하지 않는다.
-     */
-    const sourceCategoryById = new Map(
-      sourceCategories.map(category => [category.id, category])
-    );
-
-    function childrenOf(...categoryIds) {
-      return categoryIds.flatMap(categoryId =>
-        sourceCategoryById.get(categoryId)?.children || []
-      );
-    }
-
-    const categories = [
-      {
-        id: "audience",
-        name: "누구에게 전달하시나요?",
-        children: childrenOf("intro"),
-      },
-      {
-        id: "company-story",
-        name: "보험과 FA를 어떻게 소개할까요?",
-        children: [
-          { id: "understand-insurance", name: "보험업이란" },
-          { id: "understand-fa", name: "FA란" },
-          { id: "understand-ga", name: "GA란" },
-          { id: "understand-history", name: "회사 소개" },
-        ],
-      },
-      {
-        id: "competitive-edge",
-        name: "인카의 어떤 경쟁력을 강조할까요?",
-        children: [
-          { id: "strength-growth", name: "규모" },
-          { id: "strength-trust", name: "대외 신뢰" },
-          { id: "strength-subsidiary", name: "자회사" },
-        ],
-      },
-      {
-        id: "fa-support",
-        name: "인카의 어떤 지원을 소개할까요?",
-        children: [
-          { id: "support-training", name: "교육" },
-          { id: "support-product-strategy", name: "상품 전략" },
-          { id: "support-db", name: "DB지원" },
-          { id: "support-system", name: "영업관리 시스템" },
-          { id: "support-promotion", name: "프로모션" },
-        ],
-      },
-      {
-        id: "additional-content",
-        name: "어떤 내용을 더할까요?",
-        children: [
-          { id: "additional-key-message", name: "핵심 메시지" },
-          { id: "outro-profile", name: "사업부장 소개" },
-          { id: "stories-fa", name: "우수FA사례" },
-        ],
-      },
-    ];
+    /* categories.js is the single source for topic names and order. */
+    const categories = sourceCategories.map(category => ({
+      ...category,
+      children: category.children.map(topic => ({ ...topic })),
+    }));
 
     function escapeHtml(value) {
       return String(value).replace(
@@ -175,11 +116,6 @@ function startApp() {
      */
     let previewTopicId = categories[0]?.children[0]?.id || null;
     let initialPreviewOnly = true;
-
-    /*
-     * 드래그 중인 소주제
-     */
-    let draggedTopicId = null;
 
     let isDownloading = false;
 
@@ -237,10 +173,6 @@ function startApp() {
         });
       });
 
-      extraSlideIds.forEach(id => {
-        const slide = slides.find(item => item.id === id);
-        if (slide && !usedSlideIds.has(id)) { usedSlideIds.add(id); result.push(slide); }
-      });
       return result;
     }
 
@@ -337,8 +269,9 @@ function startApp() {
                           selected
                         }"
                         ${inclusion.message ? `aria-describedby="topic-inclusion-${escapeHtml(topic.id)}" title="${escapeHtml(inclusion.message)}"` : ''}
+                        ${availableTopicIds.has(topic.id) ? "" : "disabled"}
                       >
-                        <span class="topic-option-label">${escapeHtml(topic.name)}<small>(${topicSlides.length}장)</small></span>
+                        <span class="topic-option-label">${escapeHtml(topic.name)}<small>${availableTopicIds.has(topic.id) ? `(${topicSlides.length}장)` : "(자료 준비 중)"}</small></span>
 
                         <span
                           class="mobile-select-button"
@@ -370,9 +303,6 @@ function startApp() {
      * 슬라이드별 체크박스는 표시하지 않는다.
      */
     function renderPreview(finalGroups = getSelectedFinalGroups()) {
-      slideBrowser.hidden = true;
-      grid.innerHTML = "";
-
       categories.forEach(category => {
         const preview = menu.querySelector(
           `[data-category-preview-id="${CSS.escape(category.id)}"]`
@@ -424,7 +354,7 @@ function startApp() {
                   role="region"
                   aria-label="${escapeHtml(topic.name)} 슬라이드 미리보기"
                 >
-                  ${topicSlides
+                  ${topicSlides.length === 0 ? '<p class="category-preview-empty">주제별 PPT와 썸네일을 등록하면 미리보기가 표시됩니다.</p>' : topicSlides
                     .map(slide => `
                       <article class="category-slide-card">
                         <img
@@ -619,8 +549,6 @@ function startApp() {
       slidePreviewIsFinal = Boolean(trigger.dataset.finalGroupPreview);
       slidePreviewSlides = slidePreviewIsFinal
         ? getFinalOrderedSlides()
-        : trigger.dataset.searchPreview === "true"
-        ? searchMatches
         : (topicId ? getTopicSlides(topicId) : []);
 
       if (slidePreviewSlides.length === 0) {
@@ -708,159 +636,6 @@ function startApp() {
     slidePreviewPrev.addEventListener("click", () => moveSlidePreview(-1));
     slidePreviewNext.addEventListener("click", () => moveSlidePreview(1));
 
-    function showPreview(topicId) {
-      if (!topicById.has(topicId)) {
-        return;
-      }
-
-      previewTopicId = topicId;
-      menu.querySelectorAll("[data-topic-id]").forEach(item => {
-        item.classList.toggle(
-          "previewing",
-          item.dataset.topicId === topicId
-        );
-      });
-      renderPreview();
-    }
-
-    /* PC: 마지막으로 가리킨 소주제의 미리보기를 계속 유지 */
-    // 탭 전환은 클릭으로만 처리합니다. 마우스 이동으로 탭이 바뀌지 않습니다.
-
-    /* 미리보기 좌우 버튼 */
-    grid.addEventListener("click", event => {
-      const removeButton = event.target.closest(
-        "[data-summary-remove-topic-id]"
-      );
-
-      if (removeButton) {
-        const topicId = removeButton.dataset.summaryRemoveTopicId;
-        const index = selectedTopicOrder.indexOf(topicId);
-
-        if (index !== -1) {
-          setTopicSelected(topicId, false);
-        }
-
-        if (previewTopicId === topicId) {
-          previewTopicId =
-            selectedTopicOrder[Math.min(index, selectedTopicOrder.length - 1)] || null;
-        }
-
-        renderAll();
-        return;
-      }
-
-      const moveButton = event.target.closest(
-        "[data-summary-move-topic-id]"
-      );
-
-      if (moveButton) {
-        const topicId = moveButton.dataset.summaryMoveTopicId;
-        const currentIndex = selectedTopicOrder.indexOf(topicId);
-        const nextIndex = moveButton.dataset.direction === "left"
-          ? currentIndex - 1
-          : currentIndex + 1;
-
-        if (
-          currentIndex >= 0 &&
-          nextIndex >= 0 &&
-          nextIndex < selectedTopicOrder.length
-        ) {
-          [selectedTopicOrder[currentIndex], selectedTopicOrder[nextIndex]] =
-            [selectedTopicOrder[nextIndex], selectedTopicOrder[currentIndex]];
-          renderAll();
-        }
-        return;
-      }
-
-      const summaryCard = event.target.closest(
-        "[data-preview-summary-topic-id]"
-      );
-
-      if (summaryCard) {
-        showPreview(
-          summaryCard.dataset.previewSummaryTopicId
-        );
-        return;
-      }
-
-      const control = event.target.closest("[data-preview-scroll]");
-      if (!control) {
-        return;
-      }
-
-      const track = grid.querySelector(".topic-slides");
-      if (!track) {
-        return;
-      }
-
-      const direction = control.dataset.previewScroll === "left" ? -1 : 1;
-      track.scrollBy({
-        left: direction * Math.max(280, track.clientWidth * 0.8),
-        behavior: "smooth",
-      });
-    });
-
-    grid.addEventListener("keydown", event => {
-      const summaryCard = event.target.closest("[data-preview-summary-topic-id]");
-      if (!summaryCard || !["Enter", " "].includes(event.key)) {
-        return;
-      }
-
-      event.preventDefault();
-      showPreview(summaryCard.dataset.previewSummaryTopicId);
-    });
-
-    /* PC에서는 요약 카드를 끌어서도 묶음 순서를 변경할 수 있다. */
-    grid.addEventListener("dragstart", event => {
-      const card = event.target.closest("[data-summary-topic-id]");
-      if (!card) {
-        return;
-      }
-
-      draggedTopicId = card.dataset.summaryTopicId;
-      card.classList.add("dragging");
-      event.dataTransfer.effectAllowed = "move";
-      event.dataTransfer.setData("text/plain", draggedTopicId);
-    });
-
-    grid.addEventListener("dragover", event => {
-      const card = event.target.closest("[data-summary-topic-id]");
-      if (!card || !draggedTopicId) {
-        return;
-      }
-
-      event.preventDefault();
-      grid.querySelectorAll(".preview-summary-card.drag-over").forEach(item => {
-        item.classList.remove("drag-over");
-      });
-      card.classList.add("drag-over");
-    });
-
-    grid.addEventListener("drop", event => {
-      const target = event.target.closest("[data-summary-topic-id]");
-      if (!target || !draggedTopicId) {
-        return;
-      }
-
-      event.preventDefault();
-      const targetTopicId = target.dataset.summaryTopicId;
-      const fromIndex = selectedTopicOrder.indexOf(draggedTopicId);
-      const targetIndex = selectedTopicOrder.indexOf(targetTopicId);
-
-      if (fromIndex !== -1 && targetIndex !== -1 && fromIndex !== targetIndex) {
-        selectedTopicOrder.splice(fromIndex, 1);
-        selectedTopicOrder.splice(targetIndex, 0, draggedTopicId);
-      }
-
-      draggedTopicId = null;
-      renderAll();
-    });
-
-    grid.addEventListener("dragend", () => {
-      draggedTopicId = null;
-      renderAll();
-    });
-
     /*
      * 소주제 선택 및 해제
      */
@@ -924,7 +699,6 @@ function startApp() {
       "click",
       () => {
         selectedTopicOrder.length = 0;
-        extraSlideIds.length = 0;
         previewTopicId = null;
         status.textContent = "";
 
@@ -933,7 +707,7 @@ function startApp() {
     );
 
     /*
-     * 선택한 묶음을 PPT로 다운로드
+     * 선택한 묶음의 PPT와 폰트 파일을 ZIP으로 다운로드
      */
     downloadButton.addEventListener(
       "click",
@@ -955,8 +729,9 @@ function startApp() {
         renderSelection();
 
         status.textContent =
-          `${ids.length}장의 PPT를 만들고 있습니다…`;
+          `CIS PPT와 폰트 ZIP을 준비하고 있습니다…`;
 
+        let pptDownloaded = false;
         try {
           const response =
             await fetch(
@@ -987,36 +762,39 @@ function startApp() {
             );
           }
 
-          const blob =
-            await response.blob();
+          const pptBlob = await response.blob();
+          const pptUrl = URL.createObjectURL(pptBlob);
+          const pptLink = document.createElement("a");
+          pptLink.href = pptUrl;
+          pptLink.download = "2027 인카금융서비스 CIS.pptx";
+          document.body.appendChild(pptLink);
+          pptLink.click();
+          pptLink.remove();
+          setTimeout(() => URL.revokeObjectURL(pptUrl), 60000);
+          pptDownloaded = true;
 
-          const url =
-            URL.createObjectURL(blob);
+          const fontsResponse = await fetch("/api/fonts");
+          if (!fontsResponse.ok) {
+            const error = await fontsResponse.json().catch(() => ({}));
+            throw new Error(error.message || "PPT는 다운로드했지만 폰트 ZIP을 만들지 못했습니다.");
+          }
 
-          const link =
-            document.createElement("a");
-
-          link.href = url;
-          link.download =
-            "나만의_CIS.pptx";
-
-          document.body.appendChild(link);
-          link.click();
-          link.remove();
-
-          setTimeout(
-            () =>
-              URL.revokeObjectURL(url),
-            60000
-          );
-
-          status.textContent =
-            `${ids.length}장으로 만든 ` +
-            "PPT를 다운로드했습니다.";
+          const fontsBlob = await fontsResponse.blob();
+          const fontsUrl = URL.createObjectURL(fontsBlob);
+          const fontsLink = document.createElement("a");
+          fontsLink.href = fontsUrl;
+          fontsLink.download = "2027 인카금융서비스 CIS 폰트.zip";
+          document.body.appendChild(fontsLink);
+          fontsLink.click();
+          fontsLink.remove();
+          setTimeout(() => URL.revokeObjectURL(fontsUrl), 60000);
+          status.textContent = "";
 
         } catch (error) {
           status.textContent =
-            error.message;
+            pptDownloaded
+              ? `CIS PPT는 다운로드했지만 폰트 ZIP 다운로드에 문제가 있습니다. ${error.message}`
+              : error.message;
 
         } finally {
           isDownloading = false;
@@ -1025,100 +803,6 @@ function startApp() {
       }
     );
 
-    /*
-     * 기존 홈 버튼은 선택 초기화 기능으로 사용
-     */
-    const homeButton =
-      document.querySelector(
-        "#home-button"
-      );
-
-    if (homeButton) {
-      homeButton.textContent =
-        "선택 초기화";
-
-      homeButton.addEventListener(
-        "click",
-        () => {
-          selectedTopicOrder.length = 0;
-        extraSlideIds.length = 0;
-          previewTopicId = null;
-          status.textContent = "";
-
-          renderAll();
-        }
-      );
-    }
-
-
-    // 검색은 이미지에서 매번 인식하지 않고 미리 준비한 텍스트를 조회한다.
-    const searchInput = document.querySelector('#cis-search-input');
-    const searchResults = document.querySelector('#cis-search-results');
-    const searchGrid = document.querySelector('#cis-search-grid');
-    function normalizeSearch(value) {
-      return String(value || '').normalize('NFKC').toLocaleLowerCase('ko').replace(/\s+/g, '');
-    }
-    function slideBody(slide) {
-      return [slide.searchText ?? slide.ocrText ?? slide.text ?? embeddedSearchText[slide.id] ?? '',
-        Array.isArray(slide.keywords) ? slide.keywords.join(' ') : (slide.keywords || '')].join(' ');
-    }
-    function slideTopicNames(slide) {
-      return (slide.topicIds || []).map(id => topicById.get(id)?.name || '').filter(Boolean).join(' · ');
-    }
-    function renderSearch() {
-      const active = !!searchQuery.trim();
-      searchResults.hidden = !active;
-      menu.hidden = active;
-      document.querySelector('#home-button').hidden = active;
-      if (!active) { searchMatches = []; searchGrid.innerHTML = ''; return; }
-      const terms = searchQuery.trim().split(/\s+/).map(normalizeSearch).filter(Boolean);
-      searchMatches = slides.filter(slide => {
-        const haystack = normalizeSearch([slide.title, slideTopicNames(slide), slideBody(slide)].join(' '));
-        return terms.every(term => haystack.includes(term));
-      });
-      document.querySelector('#cis-search-count').textContent = `검색 결과 ${searchMatches.length}장`;
-      document.querySelector('#cis-search-empty').hidden = searchMatches.length > 0;
-      const selectedIds = new Set(getSelectedSlides().map(slide => slide.id));
-      searchGrid.innerHTML = searchMatches.map(slide => {
-        const inTopic = selectedTopicOrder.some(id => (slide.topicIds || []).includes(id));
-        const selected = selectedIds.has(slide.id);
-        const matchedTopics = (slide.topicIds || []).map(id => topicById.get(id)).filter(Boolean);
-        const parentNames = [...new Set(matchedTopics.map(topic => topic.parentName).filter(Boolean))].join(' · ');
-        return `<article class="cis-result-card">
-          <img src="${escapeHtml(slide.thumbnail)}" alt="${escapeHtml(slide.title)}" loading="lazy" tabindex="0" role="button"
-            aria-label="${escapeHtml(slide.title)} 크게 보기" data-search-preview="true"
-            data-slide-preview-src="${escapeHtml(slide.thumbnail)}" data-slide-preview-title="${escapeHtml(slide.title)}" data-slide-preview-slide-id="${escapeHtml(slide.id)}">
-          <div class="cis-result-topic">
-            ${parentNames ? `<span class="cis-result-parent">${escapeHtml(parentNames)}</span>` : ''}
-            <span class="cis-result-subtopic">${escapeHtml(slideTopicNames(slide) || '전체 자료')}</span>
-          </div>
-          <strong>${escapeHtml(slide.title)}</strong>
-          <span class="cis-result-hint">*각 슬라이드를 클릭하면 크게 볼 수 있습니다</span>
-          <button type="button" class="cis-result-action" data-search-add="${escapeHtml(slide.id)}" aria-pressed="${selected}" ${inTopic ? 'disabled' : ''}>
-            ${inTopic ? '✓ 선택한 소주제에 포함' : selected ? '✓ 추가됨 · 선택 해제' : '+ 이 슬라이드 추가'}
-          </button>
-        </article>`;
-      }).join('');
-    }
-    document.querySelector('#cis-search-form').addEventListener('submit', event => {
-      event.preventDefault(); searchQuery = searchInput.value; renderSearch();
-      if (searchQuery.trim()) searchResults.scrollIntoView({ block: 'start', behavior: 'auto' });
-    });
-    searchInput.addEventListener('input', () => {
-      if (!searchInput.value.trim()) { searchQuery = ''; renderSearch(); }
-    });
-    document.querySelector('#cis-search-clear').addEventListener('click', () => {
-      searchQuery = ''; searchInput.value = ''; renderSearch(); searchInput.focus();
-    });
-    searchGrid.addEventListener('click', event => {
-      const button = event.target.closest('[data-search-add]');
-      if (!button || button.disabled || isDownloading) return;
-      const id = button.dataset.searchAdd;
-      const index = extraSlideIds.indexOf(id);
-      if (index < 0) extraSlideIds.push(id); else extraSlideIds.splice(index, 1);
-      renderAll();
-      searchGrid.querySelector(`[data-search-add="${CSS.escape(id)}"]`)?.focus();
-    });
     // Removal intent is keyed by topic ID, independently of selected slide data.
     function setFinalRemoveIntent(id) {
       finalRemoveIntentId = id;
@@ -1167,10 +851,6 @@ function startApp() {
         if (!group) return;
         const focusGroupId = groups[index + 1]?.id || groups[index - 1]?.id;
         setTopicSelected(id, false);
-        const removedIds = new Set(group.slides.map(slide => slide.id));
-        for (let i = extraSlideIds.length - 1; i >= 0; i--) {
-          if (removedIds.has(extraSlideIds[i])) extraSlideIds.splice(i, 1);
-        }
         if (previewTopicId === id) previewTopicId = selectedTopicOrder.at(-1) || null;
         initialPreviewOnly = false;
         renderAll();
@@ -1283,4 +963,8 @@ function startApp() {
     renderAll();
   }
 
-  startApp();
+  startApp().catch(error => {
+    console.error("CIS STUDIO 초기화 오류:", error);
+    const status = document.querySelector("#status");
+    if (status) status.textContent = "화면을 불러오지 못했습니다. 페이지를 새로고침해 주세요.";
+  });
