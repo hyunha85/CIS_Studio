@@ -36,38 +36,11 @@ const CIS_SOURCE_CONFIG = [
       "support-digital",
     ],
   },
-  {
-    prefix: "career",
-    name: "경력",
-    folder: "2026CIS_인생설계카운슬러_경력",
-    count: 40,
 
-    // 경력 PPT 전체를 임시 연결
-    topicIds: [
-      "understand-history",
-      "strength-scale",
-      "strength-trust",
-      "outro-fa",
-    ],
-  },
-  {
-    prefix: "newcomer",
-    name: "무경력",
-    folder: "2026CIS_인생설계카운슬러_무경력",
-    count: 46,
-
-    // 무경력 PPT 전체를 임시 연결
-    topicIds: [
-      "strength-services",
-      "support-db",
-      "support-promotion",
-      "outro-manager",
-    ],
-  },
 ];
 
 /*
- * 기존 PPT 네 개의 슬라이드 정보를 생성합니다.
+ * 기존 테스트 PPT 두 개의 슬라이드 정보를 생성합니다.
  *
  * 같은 원본에 연결된 소주제를 선택하면
  * 해당 원본 PPT의 슬라이드 전체가 하나의 묶음으로 사용됩니다.
@@ -102,7 +75,7 @@ const CIS_INTRO_CONFIG = [
     prefix: "intro-career",
     name: "인트로 · 경력",
     folder: "인트로_01_경력",
-    count: 5,
+    count: 6,
     topicId: "intro-career",
   },
   {
