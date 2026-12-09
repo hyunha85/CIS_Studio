@@ -2603,3 +2603,37 @@ html,body {max-width:100%;overflow-x:hidden;}
     --topic-indicator-background: var(--cis-line);
   }
 }
+
+/* CIS 제작 Q&A 팝업 */
+#status { display: none !important; }
+.faq-dialog {
+  width: min(760px, 100%);
+  height: auto;
+  max-height: min(88vh, 780px);
+  overflow: auto;
+  background: #fff;
+}
+.faq-dialog .guide-top { padding: 22px 28px; }
+.faq-eyebrow { display: block; margin-bottom: 5px; color: var(--cis-blue); font-size: 12px; font-weight: 800; letter-spacing: .12em; }
+.faq-dialog .guide-top h2 { font-size: clamp(23px, 3vw, 30px); }
+.faq-content { padding: 24px 28px 30px; }
+.faq-intro { margin: 0 0 18px; color: #53617b; font-size: 15px; }
+.faq-list { display: grid; gap: 10px; }
+.faq-item { overflow: hidden; border: 1px solid #dce3f0; border-radius: 12px; background: #fff; }
+.faq-item[open] { border-color: var(--cis-blue); box-shadow: 0 5px 18px rgba(22, 54, 137, .08); }
+.faq-item summary { display: grid; grid-template-columns: 42px 1fr 22px; align-items: center; gap: 12px; min-height: 68px; padding: 14px 18px; color: var(--cis-navy); font-size: 17px; font-weight: 750; line-height: 1.45; cursor: pointer; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-number { color: var(--cis-blue); font-size: 14px; font-weight: 850; letter-spacing: .04em; }
+.faq-plus { position: relative; width: 20px; height: 20px; }
+.faq-plus::before, .faq-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; border-radius: 2px; background: var(--cis-blue); transform: translate(-50%, -50%); }
+.faq-plus::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .18s ease; }
+.faq-item[open] .faq-plus::after { transform: translate(-50%, -50%) rotate(0); }
+.faq-answer { padding: 0 52px 20px 72px; color: #35425d; font-size: 15px; line-height: 1.75; word-break: keep-all; }
+.faq-item summary:focus-visible, .guide-close:focus-visible { outline: 3px solid var(--cis-lime); outline-offset: 3px; }
+@media (max-width: 600px) {
+  .faq-dialog { max-height: 92vh; border-radius: 16px; }
+  .faq-dialog .guide-top { padding: 18px 18px; }
+  .faq-content { padding: 18px 16px 22px; }
+  .faq-item summary { grid-template-columns: 34px 1fr 20px; gap: 8px; min-height: 62px; padding: 12px; font-size: 15px; }
+  .faq-answer { padding: 0 16px 17px 54px; font-size: 14px; }
+}

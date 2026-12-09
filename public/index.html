@@ -16,10 +16,10 @@
     <p>직무설명회(CIS)에 사용할 PPT를 목적에 맞게<br class="mobile-br"> 자유롭게 구성하여 다운로드 해보세요.</p>
   </header>
 
-  <section class="how-to-banner" aria-label="CIS 만들기 사용 안내">
-    <p>처음이신가요? <br class="mobile-br"><span>CIS 만드는 법을 확인해보세요.</span></p>
+  <section class="how-to-banner" aria-label="CIS 제작 Q&A">
+    <p>궁금한 점이 있으신가요? <br class="mobile-br"><span>CIS 제작 방법을 확인해보세요.</span></p>
     <button id="how-to-trigger" class="how-to-trigger" type="button" aria-haspopup="dialog" aria-controls="guide-modal">
-      <span>제작방법 보러가기</span>
+      <span>제작 Q&amp;A 보기</span>
       <svg class="how-to-chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </button>
   </section>
@@ -96,12 +96,25 @@
   </footer>
 
 
-  <div id="guide-modal" class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title" hidden>
-    <div class="guide-dialog">
-      <div class="guide-top"><h2 id="guide-title">CIS 만드는법</h2><button class="guide-close" id="guide-close" type="button" aria-label="만드는법 닫기">×</button></div>
-      <div class="guide-content">
-        <div class="guide-screen"><img src="images/guide-screen.svg" alt="CIS STUDIO 화면에서 주제를 선택하고 미리보기와 다운로드를 확인하는 예시"><span id="guide-spot" class="guide-spot" aria-hidden="true"></span></div>
-        <div class="guide-copy"><span class="guide-step" id="guide-step"></span><h3 id="guide-heading"></h3><strong class="guide-label" id="guide-label"></strong><p class="guide-description" id="guide-description"></p><p class="guide-note" id="guide-note"></p><div class="guide-nav"><button id="guide-prev" type="button">이전</button><button id="guide-next" type="button">다음</button></div></div>
+  <div id="guide-modal" class="guide-modal faq-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title" hidden>
+    <div class="guide-dialog faq-dialog">
+      <div class="guide-top"><div><span class="faq-eyebrow">CIS STUDIO GUIDE</span><h2 id="guide-title">CIS 제작 Q&amp;A</h2></div><button class="guide-close" id="guide-close" type="button" aria-label="Q&A 닫기">×</button></div>
+      <div class="faq-content">
+        <p class="faq-intro">자주 궁금해하시는 내용을 선택해 확인해보세요.</p>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary><span class="faq-number">01</span><span>원하는 CIS 주제는 어떻게 선택하나요?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">왼쪽 카테고리에서 대주제를 펼친 뒤 필요한 소주제를 선택하세요. 선택한 슬라이드는 오른쪽 ‘CIS 최종본 미리보기’에 반영됩니다.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-number">02</span><span>선택한 슬라이드의 순서는 바꿀 수 있나요?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">네. 최종본 미리보기에서 선택한 주제 카드를 드래그해 원하는 순서로 옮길 수 있습니다. 카드를 눌러 슬라이드 내용을 미리 볼 수도 있습니다.</div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-number">03</span><span>PPT와 폰트는 어떻게 사용하나요?</span><span class="faq-plus" aria-hidden="true"></span></summary>
+            <div class="faq-answer">‘최종 CIS와 폰트 다운로드’를 누르면 PPT와 폰트 ZIP이 각각 다운로드됩니다. 폰트 ZIP의 압축을 풀고 글꼴을 설치한 다음 PowerPoint에서 PPT를 열어주세요.</div>
+          </details>
+        </div>
       </div>
     </div>
   </div>
