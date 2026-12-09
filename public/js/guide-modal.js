@@ -5,7 +5,7 @@
     { title: "원하는 주제를 선택하세요", label: "소주제 선택", description: "대주제를 펼친 뒤\n필요한 소주제를 누릅니다.", note: "ⓘ 파란색 표시가 된 부분은\n이미 선택한 소주제입니다.", box: [147,172,188,192] },
     { title: "슬라이드를 크게 보세요", label: "슬라이드 클릭", description: "슬라이드를 클릭하면\n내용을 크게 볼 수 있습니다.", note: "ⓘ 좌우 버튼이나 키보드로\n다른 슬라이드도 볼 수 있습니다.", box: [21,211,88,261] },
     { title: "최종 CIS를 확인하세요", label: "최종본 미리보기", description: "선택한 슬라이드는\n최종본에 바로 반영됩니다.", note: "ⓘ 오른쪽 위에서 전체 장수도\n함께 확인할 수 있습니다.", box: [11,465,505,640] },
-    { title: "PPT를 다운로드하세요", label: "최종 CIS 파일(PPT) 다운로드", description: "다운로드 버튼을 눌러\nPPT 파일을 저장합니다.", note: "ⓘ 다운로드한 PPT에서\n글꼴과 내용을 수정할 수 있습니다.", box: [437,607,499,631] }
+    { title: "CIS와 폰트를 다운로드하세요", label: "PPT와 글꼴 ZIP 다운로드", description: "완성된 CIS PPT와 폰트 ZIP이\n각각 저장됩니다.", note: "ⓘ 폰트 ZIP의 압축을 풀고 글꼴을 설치한 뒤\nPPT를 열어 주세요.", box: [315,520,502,563] }
   ];
   const $ = (id) => document.getElementById(id);
   const modal = $('guide-modal');

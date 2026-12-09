@@ -6,13 +6,6 @@
 
   <title>CIS STUDIO | INCAR</title>
 
-  <!-- Pretendard 웹폰트 -->
-  <link
-    rel="stylesheet"
-    crossorigin
-    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
-  >
-
   <link rel="stylesheet" href="/studio.css">
 </head>
 
@@ -23,7 +16,6 @@
     <p>직무설명회(CIS)에 사용할 PPT를 목적에 맞게<br class="mobile-br"> 자유롭게 구성하여 다운로드 해보세요.</p>
   </header>
 
-  <!-- 추후 사용방법 팝업과 연결할 버튼 영역 -->
   <section class="how-to-banner" aria-label="CIS 만들기 사용 안내">
     <p>처음이신가요? <br class="mobile-br"><span>CIS 만드는 법을 확인해보세요.</span></p>
     <button id="how-to-trigger" class="how-to-trigger" type="button" aria-haspopup="dialog" aria-controls="guide-modal">
@@ -33,57 +25,11 @@
   </section>
 
   <main class="layout">
-      <aside class="cis-search" aria-label="전체 슬라이드 검색">
-        <form id="cis-search-form" role="search">
-          <label for="cis-search-input">슬라이드 검색</label>
-          <p class="cis-search-intro">필요한 내용을 바로 찾아보세요.</p>
-          <div class="cis-search-row">
-            <div class="cis-search-field">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-              <input id="cis-search-input" type="search" maxlength="160" placeholder="검색어를 입력하세요" aria-describedby="cis-search-help" autocomplete="off">
-            </div>
-            <button class="cis-search-submit" type="submit">검색</button>
-          </div>
-          <p id="cis-search-help" class="cis-search-help">예: 교육, 자회사, N잡러</p>
-        </form>
-        <div class="cis-search-footer"><button id="cis-search-clear" class="cis-search-clear" type="button">검색 초기화</button>
-          <p>전체 슬라이드에서 검색합니다.</p>
-        </div>
-      </aside>
     <div class="workspace-column">
     <!-- 기존 CIS 주제 선택 영역 -->
     <nav class="sidebar" aria-label="슬라이드 주제 선택">
       <h2>카테고리</h2>
 
-
-      <section id="cis-search-results" aria-label="슬라이드 검색 결과" hidden>
-        <div class="cis-results-head">
-          <strong id="cis-search-count" role="status" aria-live="polite"></strong>
-          
-        </div>
-        <div id="cis-search-grid" class="cis-search-grid"></div>
-        <p id="cis-search-empty" class="cis-search-empty" hidden>검색 결과가 없습니다.<br>다른 단어나 짧은 키워드로 검색해 보세요.</p>
-      </section>
-
-
-      <button
-        id="home-button"
-        class="view-button"
-        type="button"
-        aria-pressed="true"
-      >
-        홈
-      </button>
-
-      <button
-        id="show-unclassified"
-        class="view-button"
-        type="button"
-        aria-pressed="false"
-        hidden
-      >
-        분류 안 된 자료
-      </button>
 
       <p class="menu-help">
         원하는 소주제를 선택하세요.
@@ -97,31 +43,6 @@
   >
     </div>
     </nav>
-
-    <!-- 기존 스크립트 호환용 숨김 영역 -->
-    <div class="content logic-only">
-      <section
-        id="slide-browser"
-        class="panel"
-        aria-labelledby="filter-title"
-        hidden
-      >
-        <h2 id="filter-title">슬라이드 미리보기</h2>
-
-        <p
-          id="result-count"
-          class="help"
-          aria-live="polite"
-        ></p>
-
-        <p id="empty-message" class="empty" hidden>
-          등록된 슬라이드가 없습니다.
-        </p>
-
-        <div id="slide-grid"></div>
-
-      </section>
-    </div>
 
     <section class="final-cis-panel" aria-labelledby="final-cis-title">
       <div class="final-cis-head">
@@ -154,13 +75,13 @@
     <div class="selection-actions cis-download-actions">
       <button id="download" class="primary-button" type="button" disabled>
         <svg class="download-icon" viewBox="0 0 40 28" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 4v12m-6-6 6 6 6-6M4 19v5h32v-5"/></svg>
-        <span class="download-label">최종 CIS 파일(PPT) 다운로드</span>
+        <span class="download-label">최종 CIS와 폰트 다운로드</span>
       </button>
       <button id="clear-selection" class="secondary-button" type="button" hidden disabled>
         전체 선택 해제
       </button>
     </div>
-    <p class="cis-download-note">*다운로드한 PPT는 슬라이드를 추가·삭제하여 자유롭게 편집할 수 있습니다.</p>
+    <p class="cis-download-note">*CIS PPT와 폰트 ZIP이 각각 다운로드됩니다. 폰트를 설치한 뒤 PPT를 열어 주세요.</p>
     <p id="status" role="status"></p>
     </div>
   </main>
@@ -179,7 +100,7 @@
     <div class="guide-dialog">
       <div class="guide-top"><h2 id="guide-title">CIS 만드는법</h2><button class="guide-close" id="guide-close" type="button" aria-label="만드는법 닫기">×</button></div>
       <div class="guide-content">
-        <div class="guide-screen"><img src="images/이미지.png">
+        <div class="guide-screen"><img src="images/guide-screen.svg" alt="CIS STUDIO 화면에서 주제를 선택하고 미리보기와 다운로드를 확인하는 예시"><span id="guide-spot" class="guide-spot" aria-hidden="true"></span></div>
         <div class="guide-copy"><span class="guide-step" id="guide-step"></span><h3 id="guide-heading"></h3><strong class="guide-label" id="guide-label"></strong><p class="guide-description" id="guide-description"></p><p class="guide-note" id="guide-note"></p><div class="guide-nav"><button id="guide-prev" type="button">이전</button><button id="guide-next" type="button">다음</button></div></div>
       </div>
     </div>
@@ -232,10 +153,8 @@
     </div>
   </div>
 
-  <!-- 카테고리와 슬라이드 설정 -->
+  <!-- 대주제·소주제 설정 -->
   <script src="/categories.js"></script>
-  <script src="/slides.js"></script>
-
   <script src="js/studio.js"></script>
 
 
