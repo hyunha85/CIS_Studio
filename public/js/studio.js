@@ -12,6 +12,11 @@ async function startApp() {
     }
     const slides = Array.isArray(catalog.slides) ? catalog.slides : [];
     const availableTopicIds = new Set(catalog.availableTopicIds || []);
+    const coverSlide = {
+      id: "cis-cover-2027",
+      title: "2027 인카금융서비스 CIS 표지",
+      thumbnail: "/images/cis-cover-2027.jpg",
+    };
     const menu =
       document.querySelector("#topic-menu");
 
@@ -271,7 +276,7 @@ async function startApp() {
                         ${inclusion.message ? `aria-describedby="topic-inclusion-${escapeHtml(topic.id)}" title="${escapeHtml(inclusion.message)}"` : ''}
                         ${availableTopicIds.has(topic.id) ? "" : "disabled"}
                       >
-                        <span class="topic-option-label">${escapeHtml(topic.name)}<small>${availableTopicIds.has(topic.id) ? `(${topicSlides.length}장)` : "(자료 준비 중)"}</small></span>
+                        <span class="topic-option-label">${escapeHtml(topic.name)}<small>(${topicSlides.length}장)</small></span>
 
                         <span
                           class="mobile-select-button"
@@ -427,17 +432,34 @@ async function startApp() {
     }
 
     function getFinalOrderedSlides() {
-      return getSelectedFinalGroups().flatMap(group => group.slides);
+      return [coverSlide, ...getSelectedFinalGroups().flatMap(group => group.slides)];
     }
 
     function renderFinalCisGroups(groups = getSelectedFinalGroups()) {
       setFinalRemoveIntent(null);
-      const count = groups.reduce((sum, group) => sum + group.slides.length, 0);
-      finalCisCount.textContent = String(count);
-      finalCisEmpty.hidden = count > 0;
-      finalCisTrack.hidden = count === 0;
-      finalCisSummary.hidden = count === 0;
-      finalCisTrack.innerHTML = groups.map((group, index) => {
+      const selectedSlideCount = groups.reduce((sum, group) => sum + group.slides.length, 0);
+      const totalSlideCount = selectedSlideCount + 1;
+      finalCisCount.textContent = String(totalSlideCount);
+      finalCisEmpty.hidden = true;
+      finalCisTrack.hidden = false;
+      finalCisSummary.hidden = false;
+      const coverCard = `
+        <article class="final-cis-slide final-cover-card" aria-label="고정 표지 1장">
+          <div class="final-group-stack">
+            <div class="final-cis-slide-image final-cover-image">
+              <img class="slide-preview-trigger" src="${coverSlide.thumbnail}"
+                alt="${escapeHtml(coverSlide.title)}" draggable="false" tabindex="0" role="button"
+                aria-label="2027 CIS 표지 크게 보기"
+                data-slide-preview-src="${coverSlide.thumbnail}"
+                data-slide-preview-title="${escapeHtml(coverSlide.title)}"
+                data-slide-preview-slide-id="${coverSlide.id}"
+                data-final-group-preview="cover">
+              <span class="final-cover-badge">고정 표지</span>
+            </div>
+          </div>
+          <div class="final-cis-slide-copy"><strong title="${escapeHtml(coverSlide.title)}">2027 CIS 표지</strong></div>
+        </article>`;
+      finalCisTrack.innerHTML = coverCard + groups.map((group, index) => {
         const slide = group.slides[0];
         return `
           <article class="final-cis-slide final-group-card${group.slides.length > 1 ? ' has-multiple' : ''}${group.slides.length > 2 ? ' has-many' : ''}"
@@ -469,7 +491,7 @@ async function startApp() {
             </div>
           </article>`;
       }).join("");
-      finalCisSummary.textContent = `선택한 슬라이드 총 ${count}장`;
+      finalCisSummary.textContent = `표지 1장 · 선택한 슬라이드 ${selectedSlideCount}장`;
     }
 
     function announceFinalGroup(message) {
@@ -716,10 +738,7 @@ async function startApp() {
           return;
         }
 
-        const ids =
-          getFinalOrderedSlides().map(
-            slide => slide.id
-          );
+        const ids = getSelectedFinalGroups().flatMap(group => group.slides).map(slide => slide.id);
 
         if (ids.length === 0) {
           return;
