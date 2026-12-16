@@ -101,8 +101,9 @@ async function startApp() {
      *
      * 배열 순서가 최종 PPT 묶음 순서가 된다.
      */
-    const selectedTopicOrder = [];
-    const finalGroupOrder = [];
+    const initialTopicId = categories[0]?.children[0]?.id;
+    const selectedTopicOrder = initialTopicId && availableTopicIds.has(initialTopicId) ? [initialTopicId] : [];
+    const finalGroupOrder = [...selectedTopicOrder];
     let finalGroupPointerMoved = false;
     let finalRemoveIntentId = null;
     let finalRemovePointer = null;
@@ -113,14 +114,14 @@ async function startApp() {
      * 접기/펼치기는 선택 상태에 영향을 주지 않는다.
      */
     const expandedCategoryIds = new Set(
-      window.matchMedia("(max-width: 700px)").matches ? [] : ["audience"]
+      categories[0] ? [categories[0].id] : []
     );
 
     /*
      * 현재 미리보기로 펼쳐진 소주제
      */
     let previewTopicId = categories[0]?.children[0]?.id || null;
-    let initialPreviewOnly = true;
+    let initialPreviewOnly = selectedTopicOrder.length === 0;
 
     let isDownloading = false;
 
@@ -750,70 +751,28 @@ async function startApp() {
         status.textContent =
           `CIS PPT와 폰트 ZIP을 준비하고 있습니다…`;
 
-        let pptDownloaded = false;
         try {
-          const response =
-            await fetch(
-              "/api/download",
-              {
-                method: "POST",
-
-                headers: {
-                  "Content-Type":
-                    "application/json",
-                },
-
-                body: JSON.stringify({
-                  ids,
-                }),
-              }
-            );
-
+          const response = await fetch("/api/download", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ids }),
+          });
           if (!response.ok) {
-            const error =
-              await response
-                .json()
-                .catch(() => ({}));
-
-            throw new Error(
-              error.message ||
-              "다운로드에 실패했습니다."
-            );
+            const error = await response.json().catch(() => ({}));
+            throw new Error(error.message || "다운로드에 실패했습니다.");
           }
-
-          const pptBlob = await response.blob();
-          const pptUrl = URL.createObjectURL(pptBlob);
-          const pptLink = document.createElement("a");
-          pptLink.href = pptUrl;
-          pptLink.download = "2027 인카금융서비스 CIS.pptx";
-          document.body.appendChild(pptLink);
-          pptLink.click();
-          pptLink.remove();
-          setTimeout(() => URL.revokeObjectURL(pptUrl), 60000);
-          pptDownloaded = true;
-
-          const fontsResponse = await fetch("/api/fonts");
-          if (!fontsResponse.ok) {
-            const error = await fontsResponse.json().catch(() => ({}));
-            throw new Error(error.message || "PPT는 다운로드했지만 폰트 ZIP을 만들지 못했습니다.");
-          }
-
-          const fontsBlob = await fontsResponse.blob();
-          const fontsUrl = URL.createObjectURL(fontsBlob);
-          const fontsLink = document.createElement("a");
-          fontsLink.href = fontsUrl;
-          fontsLink.download = "2027 인카금융서비스 CIS 폰트.zip";
-          document.body.appendChild(fontsLink);
-          fontsLink.click();
-          fontsLink.remove();
-          setTimeout(() => URL.revokeObjectURL(fontsUrl), 60000);
+          const blob = await response.blob();
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "2027 인카금융서비스 CIS.zip";
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
           status.textContent = "";
-
         } catch (error) {
-          status.textContent =
-            pptDownloaded
-              ? `CIS PPT는 다운로드했지만 폰트 ZIP 다운로드에 문제가 있습니다. ${error.message}`
-              : error.message;
+          status.textContent = error.message;
 
         } finally {
           isDownloading = false;

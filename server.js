@@ -14,6 +14,8 @@ const TEMPLATE_DIR = path.join(ROOT, "templates");
 const THUMBNAIL_DIR = path.join(PUBLIC_DIR, "thumbnail");
 const OUTPUT_DIR = path.join(ROOT, "output");
 const FONT_DIR = path.join(ROOT, "fonts");
+const COVER_FILE = "2027 CIS 표지.pptx";
+const COVER_SOURCE = "__cis_cover_2027__";
 const categories = require("./public/categories.js");
 const topicById = new Map(
   categories.flatMap(category => category.children).map(topic => [topic.id, topic])
@@ -130,29 +132,6 @@ app.get("/api/catalog", async (req, res) => {
   }
 });
 
-app.get("/api/fonts", async (req, res) => {
-  try {
-    const fontFiles = await getFontFiles();
-    if (fontFiles.length === 0) {
-      return res.status(400).json({ message: "프로젝트의 public/fonts 또는 fonts 폴더에 글꼴 파일(.ttf, .otf, .ttc)이 없습니다." });
-    }
-
-    const bundle = new JSZip();
-    for (const font of fontFiles) {
-      bundle.file(font.name, await fs.readFile(font.filePath));
-    }
-    bundle.file(
-      "설치방법.txt",
-      "1. 이 ZIP의 압축을 풉니다.\n2. 글꼴 파일을 우클릭하고 설치를 선택합니다.\n3. PowerPoint를 다시 열어 CIS PPT를 확인합니다.\n\n폰트 파일은 배포 및 설치 라이선스가 허용되는 경우에만 포함됩니다.\n"
-    );
-    const zipBuffer = await bundle.generateAsync({ type: "nodebuffer", compression: "DEFLATE" });
-    res.attachment("2027 인카금융서비스 CIS 폰트.zip").send(zipBuffer);
-  } catch (error) {
-    console.error("폰트 ZIP 생성 오류:", error);
-    res.status(500).json({ message: "폰트 ZIP을 만들지 못했습니다." });
-  }
-});
-
 app.post("/api/download", async (req, res) => {
   const ids = req.body?.ids;
   if (!Array.isArray(ids) || ids.length === 0 || ids.length > 500 ||
@@ -191,19 +170,30 @@ app.post("/api/download", async (req, res) => {
       presentation = presentation.load(catalog.topicFiles[topicId].pptxFile, topicId);
     }
 
+    // 표지는 실제 PPT 파일의 첫 장을 사용합니다. 파일 교체 시 이름을 유지하세요.
+    const coverPath = path.join(TEMPLATE_DIR, COVER_FILE);
+    if (!(await fs.stat(coverPath)).isFile()) throw new Error("2027 CIS 표지 PPT가 없습니다.");
+    presentation = presentation.load(COVER_FILE, COVER_SOURCE);
+    presentation.addSlide(COVER_SOURCE, 1);
+
     for (const slide of selected) {
       presentation.addSlide(slide.source, slide.number);
     }
 
-    await presentation.write("2027 인카금융서비스 CIS.pptx");
-    const pptxPath = path.join(jobDir, "2027 인카금융서비스 CIS.pptx");
-    res.download(pptxPath, "2027 인카금융서비스 CIS.pptx", error => {
-      fs.rm(jobDir, { recursive: true, force: true }).catch(console.error);
-      if (error) {
-        console.error("PPT 전송 오류:", error);
-        if (!res.headersSent) res.status(500).json({ message: "PPT 전송에 실패했습니다." });
-      }
-    });
+    const pptName = "2027 인카금융서비스 CIS.pptx";
+    await presentation.write(pptName);
+    const fontFiles = await getFontFiles();
+    if (!fontFiles.length) throw new Error("폰트 파일이 없습니다.");
+    const bundle = new JSZip();
+    bundle.file(pptName, await fs.readFile(path.join(jobDir, pptName)));
+    const fonts = bundle.folder("폰트");
+    for (const font of fontFiles) {
+      fonts.file(font.name, await fs.readFile(font.filePath));
+    }
+    fonts.file("설치방법.txt", "1. ZIP 압축을 풉니다.\n2. 글꼴 파일을 우클릭하고 설치를 선택합니다.\n3. PowerPoint를 다시 엽니다.\n");
+    const zipBuffer = await bundle.generateAsync({ type: "nodebuffer", compression: "DEFLATE" });
+    res.type("application/zip").attachment("2027 인카금융서비스 CIS.zip").send(zipBuffer);
+    await fs.rm(jobDir, { recursive: true, force: true }).catch(console.error);
   } catch (error) {
     console.error("CIS 다운로드 생성 오류:", error);
     if (jobDir) await fs.rm(jobDir, { recursive: true, force: true }).catch(console.error);
