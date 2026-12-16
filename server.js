@@ -43,19 +43,27 @@ async function listNames(folder) {
   }
 }
 
+// ID, 표시 이름, 등록된 별칭 순서로 파일명과 폴더명을 찾습니다.
+function findTopicName(names, topic, isPptx = false) {
+  const candidates = [topic.id, topic.name, ...(topic.aliases || [])];
+  for (const candidate of candidates) {
+    const match = names.find(name => {
+      const stem = isPptx ? path.basename(name, path.extname(name)) : name;
+      return normalizeName(stem) === normalizeName(candidate);
+    });
+    if (match) return match;
+  }
+  return null;
+}
+
 async function findPptxFile(topic) {
-  const names = await listNames(TEMPLATE_DIR);
-  const pptxNames = names.filter(name => /\.pptx$/i.test(name));
-  return pptxNames.find(name => name.toLocaleLowerCase("ko-KR") === `${topic.id}.pptx`.toLocaleLowerCase("ko-KR"))
-    || pptxNames.find(name => normalizeName(path.basename(name, path.extname(name))) === normalizeName(topic.name))
-    || null;
+  const names = (await listNames(TEMPLATE_DIR)).filter(name => /\.pptx$/i.test(name));
+  return findTopicName(names, topic, true);
 }
 
 async function findThumbnailFolder(topic) {
   const names = await listNames(THUMBNAIL_DIR);
-  return names.find(name => name.toLocaleLowerCase("ko-KR") === topic.id.toLocaleLowerCase("ko-KR"))
-    || names.find(name => normalizeName(name) === normalizeName(topic.name))
-    || null;
+  return findTopicName(names, topic);
 }
 
 async function getFontFiles() {
@@ -82,7 +90,10 @@ async function getCatalog() {
     for (const topic of category.children) {
       const pptxFile = await findPptxFile(topic);
       const thumbnailFolderName = await findThumbnailFolder(topic);
-      if (!pptxFile || !thumbnailFolderName) continue;
+      if (!pptxFile || !thumbnailFolderName) {
+        console.warn(`[자료 없음] ${topic.name} / PPT: ${pptxFile || "없음"} / 썸네일: ${thumbnailFolderName || "없음"}`);
+        continue;
+      }
       const thumbnailFolder = path.join(THUMBNAIL_DIR, thumbnailFolderName);
       const fileNames = await listNames(thumbnailFolder);
 
