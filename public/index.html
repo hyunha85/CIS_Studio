@@ -6,7 +6,7 @@
 
   <title>CIS STUDIO | INCAR</title>
 
-  <link rel="stylesheet" href="/studio.css?v=media-fix-1">
+  <link rel="stylesheet" href="/studio.css?v=mobile-fix-2">
 </head>
 
 <body>
@@ -19,7 +19,7 @@
   <section class="how-to-banner" aria-label="CIS Q&A">
     <p>궁금한 점이 있으신가요? <br class="mobile-br"><span>CIS 이용 방법을 확인해보세요.</span></p>
     <button id="how-to-trigger" class="how-to-trigger" type="button" aria-haspopup="dialog" aria-controls="guide-modal">
-      <span>Q&amp;A 보기</span>
+      <span>Q&amp;A</span>
       <svg class="how-to-chevron" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
     </button>
   </section>
@@ -81,7 +81,7 @@
         전체 선택 해제
       </button>
     </div>
-    <p class="cis-download-note">*ZIP에 최종 CIS PPT와 폰트가 포함됩니다. 폰트를 설치한 뒤 PPT를 열어 주세요.</p>
+    <p class="cis-download-note">*ZIP에 최종 CIS PPT와 폰트가 포함됩니다.<br class="mobile-br"> 폰트를 설치한 뒤 PPT를 열어 주세요.</p>
     <p id="status" role="status"></p>
     </div>
   </main>
@@ -170,12 +170,11 @@
   <dialog id="download-loading" class="download-loading" aria-labelledby="download-loading-title" aria-describedby="download-loading-description">
     <div class="download-loading-spinner" aria-hidden="true"></div>
     <h2 id="download-loading-title">CIS 다운로드 준비 중</h2>
-    <p id="download-loading-description">선택한 슬라이드와 영상을 연결하고 있습니다.<br>파일 크기에 따라 시간이 걸릴 수 있어요.</p>
-    <p id="download-loading-time" role="status" aria-live="off">경과 시간 0초</p>
+    <p id="download-loading-description">선택한 슬라이드를 연결하고 있습니다.<br>파일 크기에 따라 시간이 걸릴 수 있어요.</p>
     <small>완료될 때까지 이 창을 열어 두세요.</small>
   </dialog>
   <script src="/categories.js"></script>
-  <script src="js/studio.js?v=media-fix-1"></script>
+  <script src="js/studio.js?v=mobile-fix-2"></script>
 
 
 <script src="js/guide-modal.js"></script>

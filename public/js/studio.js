@@ -125,19 +125,10 @@ async function startApp() {
 
     let isDownloading = false;
     const loadingDialog = document.querySelector("#download-loading");
-    const loadingTime = document.querySelector("#download-loading-time");
-    let loadingTimer;
     function showDownloadLoading() {
-      const started = Date.now();
       if (loadingDialog && !loadingDialog.open) loadingDialog.showModal();
-      if (loadingTime) loadingTime.textContent = "경과 시간 0초";
-      loadingTimer = setInterval(() => {
-        const seconds = Math.floor((Date.now() - started) / 1000);
-        if (loadingTime) loadingTime.textContent = `경과 시간 ${seconds}초`;
-      }, 1000);
     }
     function hideDownloadLoading() {
-      clearInterval(loadingTimer);
       if (loadingDialog?.open) loadingDialog.close();
     }
     loadingDialog?.addEventListener("cancel", event => event.preventDefault());
@@ -961,6 +952,5 @@ async function startApp() {
 
   startApp().catch(error => {
     console.error("CIS STUDIO 초기화 오류:", error);
-    const status = document.querySelector("#status");
-    if (status) status.textContent = "화면을 불러오지 못했습니다. 페이지를 새로고침해 주세요.";
+    // 초기화 오류는 개발자 콘솔에만 기록합니다.
   });
