@@ -2605,7 +2605,8 @@ html,body {max-width:100%;overflow-x:hidden;}
 }
 
 /* CIS 제작 Q&A 팝업 */
-#status { display: none !important; }
+#status:empty { display: none; }
+#status:not(:empty) { display: block !important; color: #a32222; margin: 12px 0; }
 .faq-dialog {
   width: min(760px, 100%);
   height: auto;
@@ -2655,4 +2656,79 @@ html,body {max-width:100%;overflow-x:hidden;}
   font-weight: 800;
   line-height: 1.2;
   pointer-events: none;
+}
+
+.download-loading {
+  width: min(390px, calc(100% - 36px));
+  border: 0; border-radius: 20px; padding: 32px 24px;
+  color: #172e78; background: white; text-align: center;
+  box-shadow: 0 16px 50px rgba(0,0,0,.2);
+}
+.download-loading::backdrop { background: rgba(12,25,58,.55); }
+.download-loading h2 { margin: 16px 0 8px; font-size: 22px; }
+.download-loading p { line-height: 1.6; font-size: 15px; }
+.download-loading small { color: #56657e; }
+.download-loading-spinner {
+  width: 42px; height: 42px; margin: auto; border-radius: 50%;
+  border: 4px solid #e0e6fa; border-top-color: #2049ff;
+  animation: cis-loading-spin .8s linear infinite;
+}
+@keyframes cis-loading-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .download-loading-spinner { animation: none; } }
+
+/* 대주제별 소주제 셀을 같은 너비로 표시합니다. */
+#topic-menu .topic-group.expanded .topic-options {
+  display: grid !important;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(112px, 1fr);
+  align-items: stretch;
+  justify-content: start;
+  gap: 0;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  margin: 18px auto 20px;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  border-top: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #a9c8f5 transparent;
+}
+
+#topic-menu .topic-group.expanded .topic-options .topic-option {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 14px;
+  min-height: 44px;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  user-select: none;
+}
+
+#topic-menu .topic-options .topic-option:focus-visible {
+  outline: 2px solid var(--cis-blue);
+  outline-offset: -3px;
+}
+
+@media (max-width: 600px) {
+  #topic-menu .topic-group.expanded .topic-options {
+    grid-auto-columns: minmax(105px, 1fr);
+    max-width: calc(100% - 16px);
+    margin: 12px auto 16px;
+  }
+  #topic-menu .topic-group.expanded .topic-options .topic-option {
+    min-height: 40px;
+    padding: 6px 9px;
+  }
+  #topic-menu .topic-options::-webkit-scrollbar {
+    display: block !important;
+    height: 4px !important;
+  }
+  #topic-menu .topic-options::-webkit-scrollbar-thumb {
+    background: #a9c8f5;
+    border-radius: 4px;
+  }
 }

@@ -1,0 +1,142 @@
+const JSZip = require("jszip");
+const { DOMParser, XMLSerializer } = require("@xmldom/xmldom");
+const fs = require("fs/promises");
+const path = require("path").posix;
+const { createHash } = require("crypto");
+
+const REL_NS = "http://schemas.openxmlformats.org/package/2006/relationships";
+const OFFICE_REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+const CT_NS = "http://schemas.openxmlformats.org/package/2006/content-types";
+const mediaTypes = new Set([
+  OFFICE_REL + "/video", OFFICE_REL + "/audio",
+  "http://schemas.microsoft.com/office/2007/relationships/media",
+]);
+function parse(xml) {
+  return new DOMParser({ onError: (level, message) => {
+    if (level === "fatalError") throw new Error(message);
+  }}).parseFromString(xml, "application/xml");
+}
+function serialize(doc) { return new XMLSerializer().serializeToString(doc); }
+function elements(doc, ns, name) { return Array.from(doc.getElementsByTagNameNS(ns, name)); }
+function relPath(part) {
+  return path.join(path.dirname(part), "_rels", path.basename(part) + ".rels");
+}
+function targetPath(part, target) {
+  const raw = target.split("#")[0];
+  const decoded = decodeURI(raw);
+  return decoded.startsWith("/") ? decoded.slice(1) : path.normalize(path.join(path.dirname(part), decoded));
+}
+async function readText(zip, name) {
+  const file = zip.file(name);
+  if (!file) throw new Error("PPT 내부 항목 누락: " + name);
+  return file.async("string");
+}
+async function relationships(zip, part) {
+  const name = relPath(part);
+  const doc = parse(zip.file(name) ? await readText(zip, name) :
+    '<Relationships xmlns="' + REL_NS + '"/>');
+  return { doc, list: elements(doc, REL_NS, "Relationship") };
+}
+async function slidePaths(zip) {
+  const part = "ppt/presentation.xml";
+  const doc = parse(await readText(zip, part));
+  const rels = await relationships(zip, part);
+  const byId = new Map(rels.list.map(r => [r.getAttribute("Id"), r.getAttribute("Target")]));
+  return elements(doc, "http://schemas.openxmlformats.org/presentationml/2006/main", "sldId")
+    .map(s => {
+      const target = byId.get(s.getAttributeNS(OFFICE_REL, "id"));
+      if (!target) throw new Error("슬라이드 순서 연결 누락");
+      return targetPath(part, target);
+    });
+}
+function mediaRels(list) {
+  return list.filter(r => mediaTypes.has(r.getAttribute("Type")) &&
+    r.getAttribute("TargetMode") !== "External");
+}
+async function contentType(zip, part) {
+  const doc = parse(await readText(zip, "[Content_Types].xml"));
+  const override = elements(doc, CT_NS, "Override").find(x => x.getAttribute("PartName") === "/" + part);
+  if (override) return override.getAttribute("ContentType");
+  const ext = path.extname(part).slice(1).toLowerCase();
+  return elements(doc, CT_NS, "Default").find(x => x.getAttribute("Extension").toLowerCase() === ext)?.getAttribute("ContentType");
+}
+
+// 출력 순서와 동일한 원본 슬라이드 목록을 받아 영상 관계와 실제 데이터를 함께 복사한다.
+async function restoreEmbeddedMedia(outputBuffer, sources) {
+  const out = await JSZip.loadAsync(outputBuffer);
+  const outSlides = await slidePaths(out);
+  if (outSlides.length !== sources.length) throw new Error("병합 슬라이드 수가 예상과 다릅니다.");
+  const cache = new Map();
+  const copied = new Set();
+  const mediaCache = new Map();
+  const ct = parse(await readText(out, "[Content_Types].xml"));
+  const loadSource = async file => {
+    if (!cache.has(file)) {
+      const zip = await JSZip.loadAsync(await fs.readFile(file));
+      cache.set(file, { zip, slides: await slidePaths(zip) });
+    }
+    return cache.get(file);
+  };
+  for (let i = 0; i < sources.length; i++) {
+    const source = sources[i];
+    const src = await loadSource(source.filePath);
+    const srcPart = src.slides[source.number - 1];
+    if (!srcPart) throw new Error("원본 슬라이드 번호 오류: " + source.number);
+    const sr = mediaRels((await relationships(src.zip, srcPart)).list);
+    const dest = await relationships(out, outSlides[i]);
+    const dr = mediaRels(dest.list);
+    if (!sr.length && !dr.length) continue;
+    if (!sr.length || !dr.length) throw new Error("영상 관계가 누락된 슬라이드: " + (i + 1));
+    const used = new Set();
+    for (const rel of dr) {
+      const type = rel.getAttribute("Type");
+      const matches = sr.filter(r => r.getAttribute("Type") === type);
+      const original = matches.find(r => r.getAttribute("Id") === rel.getAttribute("Id")) ||
+        (matches.length === 1 ? matches[0] : null);
+      if (!original) throw new Error("영상 연결을 식별할 수 없습니다. 슬라이드 " + (i + 1));
+      used.add(original.getAttribute("Id"));
+      const part = targetPath(srcPart, original.getAttribute("Target"));
+      const file = src.zip.file(part);
+      if (!file) throw new Error("원본 영상 파일 누락: " + part);
+      const cacheKey = source.filePath + "|" + part;
+      let destPart = mediaCache.get(cacheKey);
+      if (!destPart) {
+        const bytes = await file.async("nodebuffer");
+        const ext = path.extname(part).toLowerCase();
+        const hash = createHash("sha256").update(bytes).digest("hex");
+        destPart = "ppt/media/cis-" + hash + ext;
+        if (!copied.has(destPart)) {
+          const mime = await contentType(src.zip, part);
+          if (!mime) throw new Error("영상 형식 정보 누락: " + part);
+          out.file(destPart, bytes, { compression: "STORE" });
+          const override = ct.createElementNS(CT_NS, "Override");
+          override.setAttribute("PartName", "/" + destPart);
+          override.setAttribute("ContentType", mime);
+          ct.documentElement.appendChild(override);
+          copied.add(destPart);
+        }
+        mediaCache.set(cacheKey, destPart);
+      }
+      rel.setAttribute("Target", path.relative(path.dirname(outSlides[i]), destPart));
+    }
+    if (used.size !== sr.length) throw new Error("일부 영상 관계가 병합되지 않았습니다. 슬라이드 " + (i + 1));
+    out.file(relPath(outSlides[i]), serialize(dest.doc));
+  }
+  out.file("[Content_Types].xml", serialize(ct));
+  // 내부 관계가 실제 파일을 가리키는지 검사한다.
+  for (const name of Object.keys(out.files)) {
+    if (!name.endsWith(".rels")) continue;
+    const doc = parse(await readText(out, name));
+    const part = name === "_rels/.rels" ? "" :
+      path.join(path.dirname(path.dirname(name)), path.basename(name, ".rels"));
+    for (const rel of elements(doc, REL_NS, "Relationship")) {
+      if (rel.getAttribute("TargetMode") === "External") continue;
+      const target = rel.getAttribute("Target");
+      if (!target || target.startsWith("#")) continue;
+      const resolved = targetPath(part, target);
+      if (!out.file(resolved)) throw new Error("PPT 내부 연결 누락: " + resolved);
+    }
+  }
+  return out.generateAsync({ type: "nodebuffer", compression: "DEFLATE", compressionOptions: { level: 1 } });
+}
+module.exports = { restoreEmbeddedMedia };

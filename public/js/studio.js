@@ -124,6 +124,23 @@ async function startApp() {
     let initialPreviewOnly = selectedTopicOrder.length === 0;
 
     let isDownloading = false;
+    const loadingDialog = document.querySelector("#download-loading");
+    const loadingTime = document.querySelector("#download-loading-time");
+    let loadingTimer;
+    function showDownloadLoading() {
+      const started = Date.now();
+      if (loadingDialog && !loadingDialog.open) loadingDialog.showModal();
+      if (loadingTime) loadingTime.textContent = "경과 시간 0초";
+      loadingTimer = setInterval(() => {
+        const seconds = Math.floor((Date.now() - started) / 1000);
+        if (loadingTime) loadingTime.textContent = `경과 시간 ${seconds}초`;
+      }, 1000);
+    }
+    function hideDownloadLoading() {
+      clearInterval(loadingTimer);
+      if (loadingDialog?.open) loadingDialog.close();
+    }
+    loadingDialog?.addEventListener("cancel", event => event.preventDefault());
 
     /*
      * 소주제 ID로 소주제 정보를 찾기 위한 목록
@@ -748,8 +765,8 @@ async function startApp() {
         isDownloading = true;
         renderSelection();
 
-        status.textContent =
-          `CIS PPT와 폰트 ZIP을 준비하고 있습니다…`;
+        status.textContent = "";
+        showDownloadLoading();
 
         try {
           const response = await fetch("/api/download", {
@@ -775,6 +792,7 @@ async function startApp() {
           status.textContent = error.message;
 
         } finally {
+          hideDownloadLoading();
           isDownloading = false;
           renderSelection();
         }

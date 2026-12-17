@@ -2,6 +2,8 @@ const express = require("express");
 const path = require("path");
 const fs = require("fs/promises");
 const JSZip = require("jszip");
+const { pipeline } = require("stream/promises");
+const { restoreEmbeddedMedia } = require("./pptx-media");
 const automizerModule = require("pptx-automizer");
 
 const Automizer = automizerModule.default || automizerModule;
@@ -193,21 +195,34 @@ app.post("/api/download", async (req, res) => {
 
     const pptName = "2027 인카금융서비스 CIS.pptx";
     await presentation.write(pptName);
+    const sourceSlides = [
+      { filePath: coverPath, number: 1 },
+      ...selected.map(slide => ({
+        filePath: path.join(TEMPLATE_DIR, catalog.topicFiles[slide.source].pptxFile),
+        number: slide.number,
+      })),
+    ];
+    const ppt = await restoreEmbeddedMedia(
+      await fs.readFile(path.join(jobDir, pptName)), sourceSlides
+    );
     const fontFiles = await getFontFiles();
     if (!fontFiles.length) throw new Error("폰트 파일이 없습니다.");
     const bundle = new JSZip();
-    bundle.file(pptName, await fs.readFile(path.join(jobDir, pptName)));
+    // PPTX는 이미 ZIP 형식이므로 다시 압축하지 않습니다.
+    bundle.file(pptName, ppt, { compression: "STORE" });
     const fonts = bundle.folder("폰트");
     for (const font of fontFiles) {
-      fonts.file(font.name, await fs.readFile(font.filePath));
+      fonts.file(font.name, await fs.readFile(font.filePath), { compression: "STORE" });
     }
     fonts.file("설치방법.txt", "1. ZIP 압축을 풉니다.\n2. 글꼴 파일을 우클릭하고 설치를 선택합니다.\n3. PowerPoint를 다시 엽니다.\n");
-    const zipBuffer = await bundle.generateAsync({ type: "nodebuffer", compression: "DEFLATE" });
-    res.type("application/zip").attachment("2027 인카금융서비스 CIS.zip").send(zipBuffer);
+    res.type("application/zip").attachment("2027 인카금융서비스 CIS.zip");
+    await pipeline(bundle.generateNodeStream({ streamFiles: true, compression: "STORE" }), res);
     await fs.rm(jobDir, { recursive: true, force: true }).catch(console.error);
+    jobDir = null;
   } catch (error) {
     console.error("CIS 다운로드 생성 오류:", error);
     if (jobDir) await fs.rm(jobDir, { recursive: true, force: true }).catch(console.error);
+    if (res.headersSent) { res.destroy(); return; }
     if (!res.headersSent) {
       res.status(500).json({
         message: "CIS PPT 생성에 실패했습니다. 주제별 PPT와 썸네일 파일 구성을 확인해 주세요.",
