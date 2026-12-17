@@ -1528,7 +1528,7 @@ body.guide-open { overflow: hidden; }
 
 /* Source order: existing studio.css */
 /* CIS STUDIO — 3차 통합 디자인 스타일. 기존 PPT 서버 로직은 유지. */
-:root { --cis-navy:#102879; --cis-blue:#1d4bf5; --cis-lime:#edff00; --cis-pale:#F2F6FF; --cis-page:#fefeff; --cis-line:#a8b7d8; }
+:root { --cis-navy:#102879; --cis-blue:#2554e3; --cis-lime:#edff00; --cis-pale:#F2F6FF; --cis-page:#fefeff; --cis-line:#a8b7d8; }
 @font-face {font-family:'SUIT';src:url('/fonts/SUIT-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face {font-family:'SUIT';src:url('/fonts/SUIT-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
 @font-face {font-family:'SUIT';src:url('/fonts/SUIT-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
@@ -1572,7 +1572,7 @@ button:where(:not(.slide-preview-nav)):hover,button:where(:not(.slide-preview-na
 .how-to-trigger .how-to-chevron {
   width: 20px; height: 20px; stroke-width: 2px;
 }
-.how-to-banner p {margin:0;}
+.how-to-banner p {margin:0;text-align:center;}
 .how-to-banner .how-to-trigger {
   position:static;display:inline-flex;width:auto;min-width:230px;min-height:40px;
   margin:0;padding:7px 24px;gap:12px;flex:0 0 auto;align-items:center;justify-content:center;
@@ -1958,7 +1958,7 @@ html,body {max-width:100%;overflow-x:hidden;}
 }
 
 
-/* 17차: 소주제 탭은 항상 한 줄, 넘칠 때만 가로 드래그/스와이프 */
+/* PC 소주제는 한 줄로 표시하고 넘치는 경우 가로로 이동한다. */
 
 
 #topic-menu .topic-group.expanded .topic-options {
@@ -2733,146 +2733,188 @@ html,body {max-width:100%;overflow-x:hidden;}
   }
 }
 
-/* 모바일 Q&A와 소주제 탭 */
-@media (max-width: 700px) {
-  .how-to-banner {
-    flex-direction: row !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    gap: 8px !important;
-    padding: 10px 12px !important;
-    text-align: left !important;
-  }
-  .how-to-banner p, .how-to-banner p span {
-    font-size: 13px !important;
-    line-height: 1.4 !important;
-  }
-  .how-to-banner p { flex: 1 1 auto !important; text-align: left !important; }
-  .how-to-banner .how-to-trigger {
-    flex: 0 0 auto !important;
-    width: auto !important;
-    min-height: 38px !important;
-    padding: 6px 12px !important;
-    margin: 0 !important;
-    font-size: 14px !important;
-    white-space: nowrap;
-  }
-  .how-to-banner .how-to-chevron { width: 16px; height: 16px; }
-  #topic-menu .topic-group.expanded .topic-options {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    justify-content: flex-start !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    gap: 6px !important;
-    padding: 2px 10px !important;
-    margin: 0 !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-  }
-  #topic-menu .topic-group.expanded .topic-options .topic-option {
-    box-sizing: border-box !important;
-    flex: 0 0 126px !important;
-    width: 126px !important;
-    min-width: 126px !important;
-    min-height: 0 !important;
-    height: auto !important;
-    margin: 0 !important;
-    padding: 3px 8px !important;
-    font-size: 15px !important;
-    line-height: 1.2 !important;
-    white-space: normal !important;
-    word-break: keep-all !important;
-    writing-mode: horizontal-tb !important;
-  }
-  #topic-menu .topic-option-label {
-    display: block !important;
-    min-width: 0;
-    font-size: 15px !important;
-    line-height: 1.2 !important;
-    writing-mode: horizontal-tb !important;
-  }
-  #topic-menu .topic-option small {
-    display: inline !important;
-    margin-left: 3px !important;
-    font-size: 11px !important;
-    line-height: 1.3 !important;
-    white-space: nowrap;
-  }
-}
-
-/* Q&A 버튼 폭과 글자 정렬 */
+/* Q&A 버튼은 글자와 화살표에 맞춰 폭을 결정한다. */
 .how-to-banner .how-to-trigger {
-  position: relative !important;
+  position: relative;
   display: inline-flex;
-  flex: 0 0 104px !important;
-  width: 104px !important;
-  min-width: 104px !important;
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 0;
   min-height: 38px;
-  padding: 7px 0 !important;
-  gap: 0 !important;
-  justify-content: center !important;
+  padding: 7px 16px;
+  gap: 6px;
+  justify-content: center;
   align-items: center;
 }
 .how-to-banner .how-to-trigger span {
   display: block;
-  width: 100%;
+  width: auto;
   text-align: center;
 }
 .how-to-banner .how-to-trigger .how-to-chevron {
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 13px;
-  height: 13px;
+  position: static;
+  transform: none;
+  width: 15px;
+  height: 15px;
   stroke-width: 2;
 }
 .how-to-banner { gap: clamp(12px, 2vw, 24px); }
 
-/* 모바일 소주제 셀 높이 통일 */
+/* 모바일 소주제는 두 열의 카드로 모두 표시한다. */
 @media (max-width: 700px) {
   #topic-menu .topic-group.expanded .topic-options {
-    align-items: center !important;
-    padding: 2px 10px !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 10px !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    cursor: auto;
+    touch-action: auto;
   }
   #topic-menu .topic-group.expanded .topic-options .topic-option {
-    box-sizing: border-box !important;
     display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    height: 32px !important;
-    min-height: 32px !important;
-    max-height: 32px !important;
-    flex: 0 0 140px !important;
-    width: 140px !important;
-    min-width: 140px !important;
-    padding: 0 8px !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
+    align-items: center;
+    justify-content: center;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 44px !important;
+    height: auto;
+    max-height: none;
+    padding: 8px 6px !important;
+    white-space: normal !important;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
   #topic-menu .topic-group.expanded .topic-option-label {
-    display: block !important;
-    max-width: 100%;
-    white-space: nowrap !important;
-    font-size: 14px !important;
-    line-height: 1.2 !important;
+    font-size: 14px;
+    line-height: 1.35;
+    overflow: visible;
+    text-overflow: clip;
   }
   #topic-menu .topic-group.expanded .topic-option small {
-    display: inline !important;
-    font-size: 10px !important;
-    margin-left: 3px !important;
-    white-space: nowrap !important;
+    font-size: 11px;
+    margin-left: 3px;
+    white-space: nowrap;
   }
-  #topic-menu .topic-option::after {
-    top: 1px;
-    right: 4px;
-    font-size: 10px;
+  #topic-menu .topic-group.expanded .topic-option::after {
+    content: none;
+  }
+}
+
+/* 대주제 밑줄과 상단 이용 안내 */
+#topic-menu .main-topic-text::after {
+  background: var(--cis-lime);
+}
+@media (max-width: 700px) {
+  .how-to-banner {
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin: 16px auto 24px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    text-align: center;
+  }
+  .how-to-banner p, .how-to-banner p span {
+    flex: 0 0 auto;
+    font-size: 16px;
+    line-height: 1.4;
+    white-space: normal;
+    text-align: center;
+  }
+  .how-to-banner .how-to-trigger {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    min-height: 34px;
+    padding: 5px 10px;
+    gap: 4px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .how-to-banner .how-to-trigger .how-to-chevron {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+
+/* 소주제 셀 색상과 경계선 */
+@media (min-width: 701px) {
+  #topic-menu .topic-group.expanded .topic-options {
+    gap: 0;
+  }
+}
+#topic-menu .topic-group.expanded .topic-options .topic-option {
+  box-sizing: border-box;
+  margin: 0 !important;
+  border: 1px solid #8193bc;
+  border-radius: 0;
+  background: #fff;
+  color: #102879;
+  box-shadow: none;
+}
+@media (min-width: 701px) {
+  #topic-menu .topic-group.expanded .topic-options .topic-option:not(:last-child) {
+    border-right-width: 0 !important;
   }
 }
 @media (max-width: 700px) {
-  #topic-menu .topic-group.expanded .topic-option-label {
-    overflow: hidden;
-    text-overflow: ellipsis;
+  #topic-menu .topic-group.expanded .topic-options .topic-option {
+    border: 1px solid #cbd5e5;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgb(16 40 121 / 8%);
+  }
+}
+#topic-menu .topic-group.expanded .topic-options .topic-option small {
+  color: var(--cis-blue);
+}
+#topic-menu .topic-group.expanded .topic-options .topic-option.selected,
+#topic-menu .topic-group.expanded .topic-options .topic-option.previewing,
+#topic-menu .topic-group.expanded .topic-options .topic-option:not(:disabled):hover {
+  background: var(--cis-blue);
+  color: #fff;
+}
+#topic-menu .topic-group.expanded .topic-options .topic-option.selected small,
+#topic-menu .topic-group.expanded .topic-options .topic-option.previewing small,
+#topic-menu .topic-group.expanded .topic-options .topic-option:not(:disabled):hover small {
+  color: var(--cis-lime);
+}
+#topic-menu .topic-group.expanded .topic-options .topic-option:disabled {
+  color: #7685a8;
+}
+
+/* Q&A 버튼 노란색 */
+.how-to-banner .how-to-trigger {
+  background: var(--cis-lime) !important;
+  color: var(--cis-navy) !important;
+}
+
+
+/* 인카 CIS 색상 */
+:root {
+  --cis-navy: #102879;
+  --cis-blue: #2554e3;
+  --cis-lime: #fff953;
+  --cis-pale: #f2f6ff;
+  --cis-page: #fefeff;
+  --cis-line: #a8b7d8;
+}
+
+/* 모바일 접기·펼치기 버튼 */
+@media (max-width: 700px) {
+  #topic-menu .main-topic-title .accordion-indicator,
+  #topic-menu .main-topic-title:hover .accordion-indicator,
+  #topic-menu .main-topic-title:focus-visible .accordion-indicator,
+  #topic-menu .topic-group.expanded .main-topic-title .accordion-indicator {
+    background: var(--cis-lime) !important;
+    color: var(--cis-navy) !important;
+    border-color: var(--cis-lime) !important;
   }
 }
