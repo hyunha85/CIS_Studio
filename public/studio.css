@@ -1783,7 +1783,10 @@ button:where(:not(.slide-preview-nav)):hover,button:where(:not(.slide-preview-na
   border-bottom:0;
 }
 
-#topic-menu .topic-options,#topic-menu .category-preview {background:var(--cis-pale)!important;}
+/* 펼친 소주제와 미리보기 배경을 연결한다. */
+#topic-menu .topic-group.expanded .topic-row,
+#topic-menu .category-preview {background:var(--cis-pale)!important;}
+#topic-menu .topic-options {background:transparent!important;}
 #topic-menu .topic-options {
   padding:20px 34px 20px;
 }
@@ -2848,6 +2851,10 @@ html,body {max-width:100%;overflow-x:hidden;}
 /* 소주제 셀 색상과 경계선 */
 @media (min-width: 701px) {
   #topic-menu .topic-group.expanded .topic-options {
+    grid-auto-columns: minmax(0, 1fr);
+    width: calc(100% - 32px);
+    max-width: calc(100% - 32px);
+    margin: 12px auto 0;
     gap: 0;
   }
 }
