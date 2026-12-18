@@ -3,7 +3,7 @@ const path = require("path");
 const fs = require("fs/promises");
 const JSZip = require("jszip");
 const { pipeline } = require("stream/promises");
-const { restoreEmbeddedMedia } = require("./pptx-media");
+const { restoreEmbeddedMedia, warmMediaIndex } = require("./pptx-media");
 const automizerModule = require("pptx-automizer");
 
 const Automizer = automizerModule.default || automizerModule;
@@ -234,6 +234,9 @@ app.post("/api/download", async (req, res) => {
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`CIS STUDIO 서버가 ${PORT}번 포트에서 실행 중입니다.`);
   startKeepAlive();
+  warmMediaIndex(TEMPLATE_DIR).catch(error => {
+    console.warn("PPT 영상 사전 검사 시작 실패:", error.message);
+  });
 });
 
 // Render 무료 플랜은 15분 동안 접속이 없으면 서버를 재우고,
