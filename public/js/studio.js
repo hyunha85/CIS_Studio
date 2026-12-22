@@ -201,6 +201,8 @@ async function startApp() {
         if (index >= 0) return;
         pendingTopicFeedback = { id: topicId, x: window.scrollX, y: window.scrollY };
         selectedTopicOrder.push(topicId);
+        // 사용자가 직접 선택한 소주제만 기록합니다.
+        window.gtag?.("event", "select_cis_topic", { topic_id: topicId });
         const previousGroupIndex = finalGroupOrder.indexOf(topicId);
         if (previousGroupIndex >= 0) finalGroupOrder.splice(previousGroupIndex, 1);
         finalGroupOrder.push(topicId);
@@ -779,7 +781,13 @@ async function startApp() {
           link.remove();
           setTimeout(() => URL.revokeObjectURL(url), 60000);
           status.textContent = "";
+          // ZIP 수신 및 브라우저 다운로드 요청까지 완료된 경우입니다.
+          window.gtag?.("event", "cis_download_ready", {
+            slide_count: ids.length,
+            topic_count: selectedTopicOrder.length
+          });
         } catch (error) {
+          window.gtag?.("event", "cis_download_failed", { slide_count: ids.length });
           status.textContent = error.message;
 
         } finally {

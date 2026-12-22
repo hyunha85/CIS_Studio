@@ -1101,7 +1101,7 @@ h1 {
 .final-group-card.has-multiple .final-group-stack::before,
 .final-group-card.has-many .final-group-stack::after {
   content:"";position:absolute;inset:0;border:1px solid #d5dff0;
-  background:#F2F6FF;pointer-events:none;
+  background:var(--cis-pale);pointer-events:none;
 }
 .final-group-card.has-multiple .final-group-stack::before {transform:translate(5px,5px);z-index:1;}
 .final-group-card.has-many .final-group-stack::before {transform:translate(10px,10px);z-index:0;}
@@ -1120,7 +1120,7 @@ h1 {
 .final-group-move,.final-group-handle {
   display:inline-flex;align-items:center;justify-content:center;min-height:28px;
   padding:2px 4px;border:1px solid #d5dff0;border-radius:4px;
-  background:#F2F6FF;color:var(--cis-navy);font-size:14px;font-weight:700;line-height:1.2;
+  background:var(--cis-pale);color:var(--cis-navy);font-size:14px;font-weight:700;line-height:1.2;
   transition:background-color .2s ease,color .2s ease!important;
 }
 .final-group-move:not(:disabled):hover,.final-group-handle:not(:disabled):hover {background:#2148F5;color:#FFFFFF;}
@@ -1528,7 +1528,18 @@ body.guide-open { overflow: hidden; }
 
 /* Source order: existing studio.css */
 /* CIS STUDIO — 3차 통합 디자인 스타일. 기존 PPT 서버 로직은 유지. */
-:root { --cis-navy:#102879; --cis-blue:#2554e3; --cis-lime:#edff00; --cis-pale:#F2F6FF; --cis-page:#fefeff; --cis-line:#a8b7d8; }
+/* CIS 공통 색상 */
+:root {
+  --cis-navy: #102879;
+  --cis-blue: #2554e3;
+  --cis-lime: #fff953;
+  --cis-pale: #f2f6ff;
+  --cis-page: #fefeff;
+  --cis-line: #a8b7d8;
+  --cis-scroll-thumb: #a9c8f5;
+  --cis-scroll-track: #e4ecfa;
+  --cis-board-line: var(--cis-navy);
+}
 @font-face {font-family:'SUIT';src:url('/fonts/SUIT-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face {font-family:'SUIT';src:url('/fonts/SUIT-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
 @font-face {font-family:'SUIT';src:url('/fonts/SUIT-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
@@ -1665,18 +1676,18 @@ button:where(:not(.slide-preview-nav)):hover,button:where(:not(.slide-preview-na
   display:none!important;
 }
 
-#topic-menu .category-preview {box-sizing:border-box!important;margin:0!important;padding:16px 34px 38px!important;border:0!important;background:var(--cis-pale)!important;box-shadow:none!important}
+#topic-menu .category-preview {box-sizing:border-box;margin:0!important;padding:16px 34px 38px!important;border:0!important;background:var(--cis-pale)!important;box-shadow:none!important}
 
-#topic-menu .category-preview-empty {display:flex!important;align-items:center!important;justify-content:center!important;min-height:110px!important;margin:0!important;padding:8px!important;color:#526a9d!important;font-size:17px!important;font-weight:400!important;text-align:center!important}
+#topic-menu .category-preview-empty {display:flex!important;align-items:center!important;justify-content:center!important;min-height:110px!important;margin:0!important;padding:8px!important;color:#526a9d!important;font-size:17px!important;font-weight:400!important;text-align:center}
 #topic-menu .category-preview-group {margin:0!important;padding:0!important;background:transparent!important;border:0!important}
 #topic-menu .category-preview-group + .category-preview-group {margin-top:26px!important;padding-top:24px!important;border-top:1px solid #c9d4eb!important}
 #topic-menu .category-preview-head {display:flex!important;align-items:baseline!important;justify-content:flex-start!important;gap:14px!important;margin:0 0 16px!important;padding:0 12px!important}
 #topic-menu .category-preview-head strong {color:var(--cis-navy)!important;}
 #topic-menu .category-preview-head span,.slide-click-hint {color:var(--cis-blue)!important;font-size:14px!important;font-weight:500!important}
-#topic-menu .category-preview-track {display:flex!important;overflow-x:auto!important;overflow-y:hidden!important;margin:0!important;padding:6px 2px 20px!important;scrollbar-width:auto!important;scrollbar-color:#2554E3 #DEE6FF!important;scroll-snap-type:x proximity}
+#topic-menu .category-preview-track {display:flex!important;overflow-x:auto!important;overflow-y:hidden!important;margin:0!important;padding:6px 2px 20px!important;scrollbar-width:auto!important;scrollbar-color:var(--cis-blue) #DEE6FF!important;scroll-snap-type:x proximity}
 
 #topic-menu .category-preview-track::-webkit-scrollbar-track {background:#DEE6FF;border-radius:20px}
-#topic-menu .category-preview-track::-webkit-scrollbar-thumb {background:#2554E3;border-radius:20px}
+#topic-menu .category-preview-track::-webkit-scrollbar-thumb {background:var(--cis-blue);border-radius:20px}
 /* Thumbnail cards: final geometry, image ratio, caption and interaction. */
 #topic-menu .category-slide-card {
   box-sizing:border-box;position:relative;flex:0 0 210px;width:210px;min-width:210px;
@@ -1744,7 +1755,6 @@ button:where(:not(.slide-preview-nav)):hover,button:where(:not(.slide-preview-na
 
 
 /* 5차: 한 곳에서 관리하는 인터랙션/최종 디자인 */
-:root {--cis-scroll-thumb:#a9c8f5;--cis-scroll-track:#e4ecfa;--cis-board-line:#102879;}
 #topic-menu .topic-group,#topic-menu .topic-group:hover,#topic-menu .topic-group:not(.expanded):hover {
   transform:none;translate:none;box-shadow:none;transition:none!important;
 }
@@ -1786,8 +1796,8 @@ button:where(:not(.slide-preview-nav)):hover,button:where(:not(.slide-preview-na
 /* 펼친 소주제와 미리보기 배경을 연결한다. */
 #topic-menu .topic-group.expanded .topic-row,
 #topic-menu .category-preview {background:var(--cis-pale)!important;}
-#topic-menu .topic-options {background:transparent!important;}
 #topic-menu .topic-options {
+  background:transparent!important;
   padding:20px 34px 20px;
 }
 
@@ -1878,11 +1888,11 @@ html,body {max-width:100%;overflow-x:hidden;}
 
 /* 화이트 트랙, 파스텔 블루 썸, 둥근 끝 */
 
-#topic-menu .category-preview-track,.final-cis-track {scrollbar-color:#A9C8F5 #FFFFFF!important;scrollbar-width:thin!important;}
+#topic-menu .category-preview-track,.final-cis-track {scrollbar-color:var(--cis-scroll-thumb) #FFFFFF!important;scrollbar-width:thin!important;}
 #topic-menu .category-preview-track::-webkit-scrollbar,.final-cis-track::-webkit-scrollbar {height:7px!important;}
 #topic-menu .category-preview-track::-webkit-scrollbar-track,.final-cis-track::-webkit-scrollbar-track {background:#FFFFFF!important;border-radius:999px!important;}
-#topic-menu .category-preview-track::-webkit-scrollbar-thumb,.final-cis-track::-webkit-scrollbar-thumb {background:#A9C8F5!important;border-radius:999px!important;}
-#topic-menu .category-preview-track::-webkit-scrollbar-button,.final-cis-track::-webkit-scrollbar-button {display:none!important;width:0!important;height:0!important;}
+#topic-menu .category-preview-track::-webkit-scrollbar-thumb,.final-cis-track::-webkit-scrollbar-thumb {background:var(--cis-scroll-thumb)!important;border-radius:999px!important;}
+#topic-menu .category-preview-track::-webkit-scrollbar-button,.final-cis-track::-webkit-scrollbar-button {display:none!important;width:0;height:0;}
 @media (max-width:900px) {
  .studio-header,header.studio-header,.how-to-banner,.layout {width:calc(100% - 36px)!important;}
 #topic-menu .main-topic-title {
@@ -1905,7 +1915,7 @@ html,body {max-width:100%;overflow-x:hidden;}
   border-radius: 999px !important;
 }
 .final-cis-track::-webkit-scrollbar-thumb {
-  background: #A9C8F5 !important;
+  background: var(--cis-scroll-thumb) !important;
   border-radius: 999px !important;
 }
 .final-cis-track::-webkit-scrollbar-button,
@@ -1913,8 +1923,8 @@ html,body {max-width:100%;overflow-x:hidden;}
 .final-cis-track::-webkit-scrollbar-button:start,
 .final-cis-track::-webkit-scrollbar-button:end {
   display: none !important;
-  width: 0 !important;
-  height: 0 !important;
+  width: 0;
+  height: 0;
 }/* 13차 통합 수정: 헤더, 배너, 카드, 다운로드, 드래그 */
 
 
@@ -1965,10 +1975,10 @@ html,body {max-width:100%;overflow-x:hidden;}
 
 
 #topic-menu .topic-group.expanded .topic-options {
-  display:flex!important;flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;overflow-y:hidden;width:100%;max-width:100%;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x pan-y;cursor:grab;
+  flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;overflow-y:hidden;width:100%;max-width:100%;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:none;-ms-overflow-style:none;touch-action:pan-x pan-y;cursor:grab;
 }
 
-#topic-menu .topic-options::-webkit-scrollbar {display:none!important;width:0!important;height:0!important;}
+#topic-menu .topic-options::-webkit-scrollbar {display:none!important;width:0;height:0!important;}
 #topic-menu .topic-options .topic-option {
   flex:0 0 auto;min-width:150px;width:auto;white-space:nowrap;user-select:none;
 }
@@ -2695,7 +2705,7 @@ html,body {max-width:100%;overflow-x:hidden;}
   overflow-y: hidden;
   border-top: 0;
   scrollbar-width: thin;
-  scrollbar-color: #a9c8f5 transparent;
+  scrollbar-color: var(--cis-scroll-thumb) transparent;
 }
 
 #topic-menu .topic-group.expanded .topic-options .topic-option {
@@ -2731,7 +2741,7 @@ html,body {max-width:100%;overflow-x:hidden;}
     height: 4px !important;
   }
   #topic-menu .topic-options::-webkit-scrollbar-thumb {
-    background: #a9c8f5;
+    background: var(--cis-scroll-thumb);
     border-radius: 4px;
   }
 }
@@ -2791,7 +2801,7 @@ html,body {max-width:100%;overflow-x:hidden;}
     height: auto;
     max-height: none;
     padding: 8px 6px !important;
-    white-space: normal !important;
+    white-space: normal;
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
@@ -2866,7 +2876,7 @@ html,body {max-width:100%;overflow-x:hidden;}
   border: 1px solid #8193bc;
   border-radius: 0;
   background: #fff;
-  color: #102879;
+  color: var(--cis-navy);
   box-shadow: none;
 }
 @media (min-width: 701px) {
@@ -2914,16 +2924,6 @@ html,body {max-width:100%;overflow-x:hidden;}
   color: var(--cis-navy) !important;
 }
 
-
-/* 인카 CIS 색상 */
-:root {
-  --cis-navy: #102879;
-  --cis-blue: #2554e3;
-  --cis-lime: #fff953;
-  --cis-pale: #f2f6ff;
-  --cis-page: #fefeff;
-  --cis-line: #a8b7d8;
-}
 
 /* 모바일 접기·펼치기 버튼 */
 @media (max-width: 700px) {
