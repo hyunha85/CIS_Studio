@@ -749,7 +749,9 @@ async function startApp() {
           return;
         }
 
-        const ids = getSelectedFinalGroups().flatMap(group => group.slides).map(slide => slide.id);
+        // 최종 묶음 기준으로 중복 없이 다운로드할 소주제를 기록합니다.
+        const downloadGroups = getSelectedFinalGroups();
+        const ids = downloadGroups.flatMap(group => group.slides).map(slide => slide.id);
 
         if (ids.length === 0) {
           return;
@@ -784,7 +786,15 @@ async function startApp() {
           // ZIP 수신 및 브라우저 다운로드 요청까지 완료된 경우입니다.
           window.gtag?.("event", "cis_download_ready", {
             slide_count: ids.length,
-            topic_count: selectedTopicOrder.length
+            topic_count: downloadGroups.length
+          });
+          // ZIP 수신 후 각 소주제를 한 번씩 기록합니다.
+          downloadGroups.forEach(group => {
+            window.gtag?.("event", "cis_topic_download", {
+              topic_id: group.id,
+              topic_name: group.name,
+              slide_count: group.slides.length
+            });
           });
         } catch (error) {
           window.gtag?.("event", "cis_download_failed", { slide_count: ids.length });
