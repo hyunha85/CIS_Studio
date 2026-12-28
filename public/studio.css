@@ -2945,3 +2945,25 @@ html,body {max-width:100%;overflow-x:hidden;}
     border-color: var(--cis-lime) !important;
   }
 }
+
+
+/* ===== Q&A 단계형 아코디언 (2026-12-28 추가) ===== */
+.faq-answer { padding: 0 28px 20px 72px; }
+.faq-steps { margin: 0; padding: 0; list-style: none; counter-reset: faq-step; display: grid; gap: 10px; }
+.faq-steps li { position: relative; padding-left: 34px; counter-increment: faq-step; line-height: 1.7; }
+.faq-steps li::before { content: counter(faq-step); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; background: var(--cis-blue); color: #fff; font-size: 13px; font-weight: 800; line-height: 24px; text-align: center; }
+.faq-chip { display: inline-flex; align-items: center; padding: 1px 9px; margin: 0 2px; border: 1px solid #c9d3ea; border-radius: 6px; background: #f3f6fc; color: var(--cis-navy); font-size: 13.5px; font-weight: 700; white-space: nowrap; vertical-align: 1px; }
+.faq-note { margin: 14px 0 0; padding: 10px 14px; border-radius: 8px; background: #f4f7fd; color: #53617b; font-size: 14px; line-height: 1.6; }
+@media (max-width: 720px) {
+  .faq-answer { padding: 0 14px 16px 14px; }
+  .faq-chip { white-space: normal; }
+}
+
+/* ===== 다운로드 버튼 위 얇은 선 제거 (2026-12-28 추가) ===== */
+.cis-download-actions { border-top: 0 !important; }
+
+/* ===== CIS 전체본 다운로드 링크 디자인 — 시안 D-2 (2026-12-28 추가) ===== */
+.cis-download-note { gap:0 10px; font-size:clamp(13px, 1.3vw, 15px); }
+.cis-full-download { gap:0; font-size:clamp(16px, 1.6vw, 18px); text-decoration-thickness:1.5px; text-underline-offset:5px; }
+.cis-full-download::after { content:"\00a0→"; }
+.cis-full-download:hover { text-decoration-color:var(--cis-blue); }
