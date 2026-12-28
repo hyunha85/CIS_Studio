@@ -2967,3 +2967,7 @@ html,body {max-width:100%;overflow-x:hidden;}
 .cis-full-download { gap:0; font-size:clamp(16px, 1.6vw, 18px); text-decoration-thickness:1.5px; text-underline-offset:5px; }
 .cis-full-download::after { content:"\00a0→"; }
 .cis-full-download:hover { text-decoration-color:var(--cis-blue); }
+
+/* ===== Q&A 설명형 답변 문단 (2026-12-28 추가) ===== */
+.faq-text { margin: 0; color: #2f3a52; font-size: 15px; line-height: 1.7; word-break: keep-all; }
+@media (max-width: 720px) { .faq-br { display: none; } }
