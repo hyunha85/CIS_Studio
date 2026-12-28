@@ -35,9 +35,6 @@
       line-height: 1.5;
     }
 
-  .mobile-br {
-  display: none;
-   }
 
     button,
     input {
@@ -2050,8 +2047,19 @@ html,body {max-width:100%;overflow-x:hidden;}
 .cis-download-actions #download:not(:disabled):hover .download-icon {translate:0 2px;}
 .cis-download-actions #download:disabled .download-icon {color:inherit;}
 .cis-download-note {
-  margin:12px 0 0;color:#52627a;font-size:clamp(12px, 1.2vw, 14px);
-  line-height:1.6;text-align:center;word-break:keep-all;overflow-wrap:anywhere;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 12px;
+  margin:12px 0 0;color:#757b85;font-size:clamp(12px, 1.2vw, 14px);
+  line-height:1.6;text-align:center;word-break:keep-all;
+}
+.cis-full-download {
+  display:inline-flex;align-items:center;min-height:44px;
+  color:var(--cis-navy);font-size:clamp(16px, 1.6vw, 18px);
+  font-weight:700;white-space:nowrap;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;
+}
+.cis-full-download:hover { color:var(--cis-blue); }
+.cis-full-download:focus-visible { outline:2px solid var(--cis-blue);outline-offset:4px; }
+.cis-full-download[aria-disabled="true"] { opacity:.6;cursor:wait;
 }
 
 /* ===== 모바일 통합 영역 =====
@@ -2060,9 +2068,6 @@ html,body {max-width:100%;overflow-x:hidden;}
 /* 모바일 공통: 페이지·아코디언·미리보기·다운로드 */
 @media (max-width: 700px) {
   /* 기존 패널·선택 목록 및 가로 탐색 */
-  .mobile-br {
-  display: initial;
-   }
 
   header {
     margin-right: auto; margin-left: auto;
@@ -2678,16 +2683,36 @@ html,body {max-width:100%;overflow-x:hidden;}
   box-shadow: 0 16px 50px rgba(0,0,0,.2);
 }
 .download-loading::backdrop { background: rgba(12,25,58,.55); }
-.download-loading h2 { margin: 16px 0 8px; font-size: 22px; }
-.download-loading p { line-height: 1.6; font-size: 15px; }
-.download-loading small { color: #56657e; }
+/* 문구 영역 높이를 확보해 전환 중 대화창 크기가 바뀌지 않도록 합니다. */
+.download-loading h2 { margin: 0 0 12px; font-size: 22px; }
+/* 초침 없이 테두리만 회전하는 로딩 표시 */
 .download-loading-spinner {
-  width: 42px; height: 42px; margin: auto; border-radius: 50%;
-  border: 4px solid #e0e6fa; border-top-color: #2049ff;
-  animation: cis-loading-spin .8s linear infinite;
+  width:36px;height:36px;margin:0 auto 4px;
+  border:4px solid #e4eafc;border-top-color:var(--cis-blue);
+  border-radius:50%;
 }
-@keyframes cis-loading-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .download-loading-spinner { animation: none; } }
+.download-loading[open] .download-loading-spinner {
+  animation:cis-loading-spin .9s linear infinite;
+}
+@keyframes cis-loading-spin {
+  to { transform:rotate(360deg); }
+}
+.download-loading p {
+  display:flex;align-items:center;justify-content:center;
+  min-height:96px;margin:0 0 20px;line-height:1.6;
+  font-size:clamp(18px, 2.2vw, 22px);font-weight:600;color:var(--cis-blue);
+  word-break:keep-all;overflow-wrap:anywhere;
+}
+.download-loading[open] p { animation:cis-loading-message 4s ease-in-out infinite; }
+.download-loading small { display:block;color:#56657e;font-size:12px; }
+@keyframes cis-loading-message {
+  0%, 100% { opacity:0; }
+  10%, 90% { opacity:1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .download-loading[open] p,
+  .download-loading[open] .download-loading-spinner { animation:none; }
+}
 
 /* 대주제별 소주제 셀을 같은 너비로 표시합니다. */
 #topic-menu .topic-group.expanded .topic-options {

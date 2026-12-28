@@ -1,4 +1,27 @@
 async function startApp() {
+    // 전체본은 선택 여부와 무관하게, 미리 등록한 ZIP을 직접 내려받습니다.
+    const fullDownloadLink = document.querySelector("#download-full");
+    fullDownloadLink?.addEventListener("click", async event => {
+      event.preventDefault();
+      if (fullDownloadLink.getAttribute("aria-disabled") === "true") return;
+      const downloadStatus = document.querySelector("#status");
+      fullDownloadLink.setAttribute("aria-disabled", "true");
+      downloadStatus.textContent = "";
+      try {
+        const response = await fetch(fullDownloadLink.href, { method: "HEAD", cache: "no-store" });
+        if (!response.ok) {
+          throw new Error(response.status === 404
+            ? "전체본 파일을 준비 중입니다. 잠시 후 다시 이용해 주세요."
+            : "전체본 다운로드에 실패했습니다. 잠시 후 다시 시도해 주세요.");
+        }
+        // 대용량 ZIP을 메모리에 담지 않고 브라우저 다운로드로 전달합니다.
+        window.location.assign(fullDownloadLink.href);
+      } catch (error) {
+        downloadStatus.textContent = error.message || "전체본 다운로드에 실패했습니다.";
+      } finally {
+        fullDownloadLink.removeAttribute("aria-disabled");
+      }
+    });
     const sourceCategories = window.CIS_CATEGORIES;
     let catalog;
     try {
@@ -125,10 +148,28 @@ async function startApp() {
 
     let isDownloading = false;
     const loadingDialog = document.querySelector("#download-loading");
+    const loadingDescription = document.querySelector("#download-loading-description");
+    const loadingMessages = [
+      "선택한 슬라이드를 연결하고 있어요.",
+      "ZIP에 최종 CIS와 폰트가 함께 담겨요.",
+      "폰트를 설치한 뒤 PPT를 열어 주세요.",
+    ];
+    let loadingMessageTimer = null;
     function showDownloadLoading() {
-      if (loadingDialog && !loadingDialog.open) loadingDialog.showModal();
+      if (!loadingDialog || loadingDialog.open) return;
+      // 재다운로드할 때 첫 문구부터 시작하고 타이머 중복을 방지합니다.
+      clearInterval(loadingMessageTimer);
+      let messageIndex = 0;
+      loadingDescription.textContent = loadingMessages[messageIndex];
+      loadingDialog.showModal();
+      loadingMessageTimer = setInterval(() => {
+        messageIndex = (messageIndex + 1) % loadingMessages.length;
+        loadingDescription.textContent = loadingMessages[messageIndex];
+      }, 4000);
     }
     function hideDownloadLoading() {
+      clearInterval(loadingMessageTimer);
+      loadingMessageTimer = null;
       if (loadingDialog?.open) loadingDialog.close();
     }
     loadingDialog?.addEventListener("cancel", event => event.preventDefault());

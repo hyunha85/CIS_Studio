@@ -15,7 +15,7 @@
     gtag('config', 'G-JVJS1H1SVX');
   </script>
 
-  <link rel="stylesheet" href="/studio.css?v=ga4-2">
+  <link rel="stylesheet" href="/studio.css?v=download-ui-2">
 </head>
 
 <body>
@@ -89,7 +89,7 @@
         전체 선택 해제
       </button>
     </div>
-    <p class="cis-download-note">*ZIP에 최종 CIS PPT와 폰트가 포함됩니다.<br class="mobile-br"> 폰트를 설치한 뒤 PPT를 열어 주세요.</p>
+    <p class="cis-download-note"><span>전체 구성 그대로</span><a id="download-full" class="cis-full-download" href="/api/download/full" download> CIS 전체본 다운로드</a></p>
     <p id="status" role="status"></p>
     </div>
   </main>
@@ -176,13 +176,13 @@
 
   <!-- 대주제·소주제 설정 -->
   <dialog id="download-loading" class="download-loading" aria-labelledby="download-loading-title" aria-describedby="download-loading-description">
-    <div class="download-loading-spinner" aria-hidden="true"></div>
     <h2 id="download-loading-title">CIS 다운로드 준비 중</h2>
-    <p id="download-loading-description">선택한 슬라이드를 연결하고 있습니다.<br>파일 크기에 따라 시간이 걸릴 수 있어요.</p>
+    <div class="download-loading-spinner" aria-hidden="true"></div>
+    <p id="download-loading-description" role="status" aria-live="polite" aria-atomic="true">선택한 슬라이드를 연결하고 있어요.</p>
     <small>완료될 때까지 이 창을 열어 두세요.</small>
   </dialog>
   <script src="/categories.js"></script>
-  <script src="js/studio.js?v=ga4-2"></script>
+  <script src="js/studio.js?v=full-download-1"></script>
 
 
 <script src="js/guide-modal.js"></script>

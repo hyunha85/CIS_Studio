@@ -107,7 +107,30 @@ async function warmMediaIndex(folder) {
   }
 }
 
-// 출력 순서와 동일한 원본 슬라이드 목록을 받아 영상 관계와 실제 데이터를 함께 복사한다.
+// 병합 시 원본 PPT에서 따라온 구역 정보만 제거한다.
+async function removeSlideSections(out) {
+  const part = "ppt/presentation.xml";
+  const pns = "http://schemas.openxmlformats.org/presentationml/2006/main";
+  const sns = "http://schemas.microsoft.com/office/powerpoint/2010/main";
+  const uri = "{521415D9-36F7-43E2-AB2F-B90AF26B5E84}";
+  const doc = parse(await readText(out, part));
+  const root = doc.documentElement;
+  const extensions = Array.from(root.childNodes).find(node =>
+    node.namespaceURI === pns && node.localName === "extLst");
+  if (!extensions) return false;
+  const sections = Array.from(extensions.childNodes).filter(ext =>
+    ext.nodeType === 1 && (ext.getAttribute("uri") === uri ||
+      elements(ext, sns, "sectionLst").length > 0));
+  if (!sections.length) return false;
+  for (const ext of sections) extensions.removeChild(ext);
+  if (!Array.from(extensions.childNodes).some(node => node.nodeType === 1)) {
+    root.removeChild(extensions);
+  }
+  out.file(part, serialize(doc));
+  return true;
+}
+
+// 출력 순서와 동일한 원본 목록으로 영상 데이터를 복원한다.
 async function restoreEmbeddedMedia(outputBuffer, sources) {
   const out = await JSZip.loadAsync(outputBuffer);
   const outSlides = await slidePaths(out);
@@ -197,8 +220,8 @@ async function restoreEmbeddedMedia(outputBuffer, sources) {
       if (!out.file(resolved)) throw new Error("PPT 내부 연결 누락: " + resolved);
     }
   }
-  // 영상 관계를 수정하지 않았다면 병합 결과를 그대로 사용한다.
-  if (!ct) return outputBuffer;
+  const sectionsChanged = await removeSlideSections(out);
+  if (!ct && !sectionsChanged) return outputBuffer;
   return out.generateAsync({ type: "nodebuffer", compression: "DEFLATE", compressionOptions: { level: 1 } });
 }
 module.exports = { restoreEmbeddedMedia, warmMediaIndex };
